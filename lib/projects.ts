@@ -24,9 +24,9 @@ export interface Project {
   screenshots?: string[]
   /** "portrait" for phone screenshots, so they are contained rather than cropped. */
   imageOrientation?: "landscape" | "portrait"
-  /** Shown on the home page and the recruiters page. */
+  /** Listed on the resume page. */
   featured: boolean
-  /** Implementation notes for /engineering. */
+  /** Implementation notes, shown on the project page and on /engineering. */
   engineerNote?: string
 }
 
@@ -43,7 +43,7 @@ export const TYPE_LABELS: Record<ProjectType, string> = {
   tool: "Tooling",
 }
 
-/** Order matters: the home page shows the first HOME_PROJECT_COUNT featured projects. */
+/** Order matters: it is the order of the home page list and of previous/next on project pages. */
 export const projects: Project[] = [
   {
     slug: "agora",
@@ -291,7 +291,24 @@ export const projects: Project[] = [
 
 export const featuredProjects = projects.filter((p) => p.featured)
 
-export const HOME_PROJECT_COUNT = 6
+/** "Building now" on the home page. */
+export const activeProjects = projects.filter((p) => p.active)
+
+/** "Everything else" on the home page. */
+export const otherProjects = projects.filter((p) => !p.active)
+
+/** Label for the live link: games are played, everything else is opened. */
+export function liveLabel(project: Project, short = false): string {
+  if (project.type === "game") return short ? "Play" : "Play in browser"
+  return short ? "Open" : project.type === "library" ? "Open site" : "Open app"
+}
+
+/** Neighbours in list order, wrapping at both ends. */
+export function adjacentProjects(slug: string): { previous: Project; next: Project } {
+  const index = projects.findIndex((p) => p.slug === slug)
+  const at = (i: number) => projects[(i + projects.length) % projects.length]
+  return { previous: at(index - 1), next: at(index + 1) }
+}
 
 export function getProject(slug: string): Project | undefined {
   return projects.find((p) => p.slug === slug)

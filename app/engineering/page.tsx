@@ -13,38 +13,38 @@ const annotatedProjects = projects.filter((project) => project.engineerNote)
 export default function EngineersPage() {
   return (
     <PageShell current="/engineering">
-      <div className="max-w-2xl">
-        <h1 className="font-serif text-4xl tracking-tight md:text-5xl">Engineering</h1>
-      </div>
+      <h1 className="font-display text-[clamp(2.75rem,8vw,5.5rem)] uppercase leading-[0.95] tracking-[-0.03em]">
+        Engineering
+      </h1>
 
-      <div className="mt-12 divide-y divide-border/60 border-t border-border/60">
+      <div className="mt-10 border-b-2 border-border md:mt-14">
         {annotatedProjects.map((project) => (
-          <article key={project.slug} className="py-8 md:grid md:grid-cols-[13rem_1fr] md:gap-8">
+          <article key={project.slug} className="border-t-2 border-border py-8 md:grid md:grid-cols-[14rem_1fr] md:gap-10">
             <div>
-              <h2 className="font-serif text-xl">
-                <Link href={`/projects/${project.slug}`} className="transition-colors hover:text-[var(--vde-color-accent)]">
+              <h2 className="font-display text-xl leading-tight md:text-2xl">
+                <Link href={`/projects/${project.slug}`} className="hover:underline hover:underline-offset-4">
                   {project.name}
                 </Link>
               </h2>
-              <p className="mt-1 text-xs uppercase tracking-[0.14em] text-muted-foreground">
+              <p className="font-label mt-1.5">
                 {TYPE_LABELS[project.type]}
               </p>
-              <div className="mt-3 flex gap-4 text-sm text-muted-foreground">
+              <div className="mt-3 flex gap-4 text-sm font-medium">
                 {project.liveUrl && (
-                  <a href={project.liveUrl} target="_blank" rel="noreferrer" className="hover:text-foreground">
-                    Live
+                  <a href={project.liveUrl} target="_blank" rel="noreferrer" className="wb-link">
+                    Live ↗
                   </a>
                 )}
                 {project.sourceUrl && (
-                  <a href={project.sourceUrl} target="_blank" rel="noreferrer" className="hover:text-foreground">
-                    Source
+                  <a href={project.sourceUrl} target="_blank" rel="noreferrer" className="wb-link">
+                    Source ↗
                   </a>
                 )}
               </div>
             </div>
             <div className="mt-4 md:mt-0">
-              <p className="text-sm leading-relaxed text-foreground/85 md:text-base">{project.engineerNote}</p>
-              <p className="mt-3 text-xs text-muted-foreground">{project.tags.join(" · ")}</p>
+              <p className="text-base leading-relaxed md:text-[1.0625rem]">{project.engineerNote}</p>
+              <p className="font-label mt-4 text-muted-foreground">{project.tags.join(" · ")}</p>
             </div>
           </article>
         ))}

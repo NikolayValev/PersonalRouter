@@ -1,14 +1,14 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { Playfair_Display, Inter } from "next/font/google"
+import { Archivo_Black, JetBrains_Mono, Space_Grotesk } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
-import { ThemeProvider } from "@/components/theme-provider"
 import { PostHogProvider } from "@/components/posthog-provider"
 import "@nikolayvalev/design-system/styles/public.css"
 import "./globals.css"
 
-const playfair = Playfair_Display({ subsets: ["latin"], variable: "--font-serif" })
-const inter = Inter({ subsets: ["latin"], variable: "--font-sans" })
+const space = Space_Grotesk({ subsets: ["latin"], variable: "--font-space" })
+const archivo = Archivo_Black({ subsets: ["latin"], weight: "400", variable: "--font-archivo" })
+const jbmono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jbmono" })
 
 export const metadata: Metadata = {
   title: "Nikolay Valev",
@@ -40,12 +40,10 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.variable} ${playfair.variable} font-sans antialiased`}>
+    <html lang="en" className={`${space.variable} ${archivo.variable} ${jbmono.variable}`}>
+      <body className="antialiased">
         <PostHogProvider>
-          <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-            {children}
-          </ThemeProvider>
+          {children}
           <Analytics />
         </PostHogProvider>
       </body>

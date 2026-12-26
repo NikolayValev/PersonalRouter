@@ -14,18 +14,18 @@ export default function ResumePage() {
     <PageShell current="/resume">
       <Resume />
 
-      <section className="mt-10">
-        <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">Projects</h3>
-        <ul className="mt-4 space-y-2.5 text-sm">
+      <section className="mt-12">
+        <h2 className="font-display text-xl uppercase md:text-2xl">Projects</h2>
+        <ul className="mt-4 space-y-3">
           {featuredProjects.map((project) => (
             <li key={project.slug} className="flex flex-col gap-0.5 sm:flex-row sm:gap-4">
               <Link
                 href={`/projects/${project.slug}`}
-                className="w-48 shrink-0 font-medium text-foreground transition-colors hover:text-[var(--vde-color-accent)]"
+                className="w-56 shrink-0 font-semibold hover:underline hover:underline-offset-4"
               >
                 {project.name}
               </Link>
-              <span className="text-foreground/75">{project.description}</span>
+              <span className="text-muted-foreground">{project.description}</span>
             </li>
           ))}
         </ul>

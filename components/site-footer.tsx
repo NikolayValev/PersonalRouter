@@ -1,30 +1,28 @@
-import Link from "next/link"
-
 const links = [
-  { label: "GitHub", href: "https://github.com/nikolayvalev", external: true },
-  { label: "LinkedIn", href: "https://linkedin.com/in/nikolayvalev", external: true },
-  { label: "Email", href: "mailto:hello@nikolayvalev.com", external: false },
+  { label: "GitHub ↗", href: "https://github.com/nikolayvalev", external: true },
+  { label: "LinkedIn ↗", href: "https://linkedin.com/in/nikolayvalev", external: true },
+  { label: "hello@nikolayvalev.com", href: "mailto:hello@nikolayvalev.com", external: false },
 ]
 
 export function SiteFooter() {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="mt-20 border-t border-border/60 py-8">
-      <div className="mx-auto flex w-full max-w-5xl flex-col items-center justify-between gap-4 px-4 text-sm text-muted-foreground sm:flex-row md:px-6">
-        <p className="order-2 sm:order-1">© {year} Nikolay Valev</p>
-        <div className="order-1 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 sm:order-2">
+    <footer className="mx-auto w-full max-w-6xl px-4 pb-8 md:px-8">
+      <div className="flex flex-col gap-3 border-t-2 border-border pt-5 text-sm sm:flex-row-reverse sm:items-center sm:justify-between">
+        <div className="flex flex-wrap gap-x-6 gap-y-1 font-medium">
           {links.map((link) => (
-            <Link
+            <a
               key={link.label}
               href={link.href}
-              className="transition-colors hover:text-foreground"
+              className="inline-flex min-h-11 items-center hover:underline hover:underline-offset-4 sm:min-h-0"
               {...(link.external ? { target: "_blank", rel: "noreferrer" } : {})}
             >
               {link.label}
-            </Link>
+            </a>
           ))}
         </div>
+        <p>© {year} Nikolay Valev</p>
       </div>
     </footer>
   )
