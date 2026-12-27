@@ -1,41 +1,46 @@
 import Link from "next/link"
-import { ThemeToggle } from "@/components/theme-toggle"
-import { Logo } from "@/components/logo"
 import { SiteFooter } from "@/components/site-footer"
 
 const nav = [
-  { href: "/projects", label: "Projects" },
-  { href: "/resume", label: "Resume" },
-  { href: "/engineering", label: "Engineering" },
+  { href: "/#work", label: "Work", match: "/" },
+  { href: "/engineering", label: "Engineering", match: "/engineering" },
+  { href: "/resume", label: "Resume", match: "/resume" },
 ]
 
 export function SiteHeader({ current }: { current?: string }) {
   return (
-    <header className="border-b border-border/60">
-      <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-4 px-4 py-4 md:px-6">
-        <Link href="/" aria-label="Home" className="text-lg transition-opacity hover:opacity-80">
-          <span className="sm:hidden">
-            <Logo markOnly />
+    <header className="mx-auto w-full max-w-6xl px-4 pt-4 md:px-8 md:pt-8">
+      <div className="flex items-center justify-between gap-2 border-2 border-border bg-card py-1 pl-4 pr-1 sm:pl-5 sm:pr-2">
+        <Link href="/" aria-label="Nikolay Valev, home" className="font-display py-2 text-base sm:text-lg">
+          <span aria-hidden className="sm:hidden">
+            NV
           </span>
-          <span className="hidden sm:inline">
-            <Logo />
+          <span aria-hidden className="hidden sm:inline">
+            NIKOLAY VALEV
           </span>
         </Link>
-        <div className="flex items-center gap-3 sm:gap-5">
-          <nav className="flex items-center gap-4 text-sm text-muted-foreground sm:gap-5">
-            {nav.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={current === item.href ? "page" : undefined}
-                className={current === item.href ? "text-foreground" : "transition-colors hover:text-foreground"}
-              >
-                {item.label}
-              </Link>
-            ))}
-          </nav>
-          <ThemeToggle />
-        </div>
+        <nav aria-label="Main" className="flex items-center text-[0.9375rem] font-medium">
+          {nav.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              aria-current={current === item.match ? "page" : undefined}
+              className={`inline-flex min-h-11 items-center px-2.5 sm:px-3.5 ${
+                current === item.match ? "wb-link" : "hover:underline hover:underline-offset-4"
+              }`}
+            >
+              {item.label}
+            </Link>
+          ))}
+          <a
+            href="https://github.com/nikolayvalev"
+            target="_blank"
+            rel="noreferrer"
+            className="hidden min-h-11 items-center px-3.5 hover:underline hover:underline-offset-4 sm:inline-flex"
+          >
+            GitHub ↗
+          </a>
+        </nav>
       </div>
     </header>
   )
@@ -46,7 +51,7 @@ export function PageShell({ current, children }: { current?: string; children: R
   return (
     <div className="flex min-h-dvh flex-col bg-background text-foreground">
       <SiteHeader current={current} />
-      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-10 md:px-6 md:py-16">{children}</main>
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-16 pt-8 md:px-8 md:pb-24 md:pt-12">{children}</main>
       <SiteFooter />
     </div>
   )
