@@ -7,7 +7,7 @@ Next.js (App Router), React 19, Tailwind v4, built on
 
 | Route | What's there |
 |---|---|
-| `/` | Intro, active projects, and every other project (filterable) |
+| `/` | Intro, featured projects, and every other project (filterable) |
 | `/projects/[slug]` | One page per project: screenshots, overview, highlights, how it's built |
 | `/resume` | Resume |
 | `/engineering` | How each project is built |

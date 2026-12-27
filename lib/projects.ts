@@ -24,7 +24,7 @@ export interface Project {
   screenshots?: string[]
   /** "portrait" for phone screenshots, so they are contained rather than cropped. */
   imageOrientation?: "landscape" | "portrait"
-  /** Listed on the resume page. */
+  /** Leads the home page as a large card. */
   featured: boolean
   /** Implementation notes, shown on the project page and on /engineering. */
   engineerNote?: string
@@ -101,7 +101,7 @@ export const projects: Project[] = [
       "/projects/cultivator/04-legacy.png",
     ],
     imageOrientation: "portrait",
-    featured: true,
+    featured: false,
   },
   {
     slug: "idle-dungeon-life",
@@ -135,7 +135,7 @@ export const projects: Project[] = [
       "/projects/idle-dungeon-life/08-death-legacy.png",
     ],
     imageOrientation: "portrait",
-    featured: true,
+    featured: false,
     engineerNote:
       "All game logic is one pure, event-sourced reducer with no Phaser dependency, so it runs headless in Node. The RNG is seeded, which means the same seed and events always give the same result. That makes offline catch-up trustworthy and lets a balance simulator run the real game across many seeds and strategies. Saves are versioned and migrated field by field. There are 170+ Vitest unit tests and a Playwright suite, which also produces the screenshots on this page.",
   },
@@ -185,7 +185,7 @@ export const projects: Project[] = [
     sourceUrl: "https://github.com/NikolayValev/bondviz",
     cover: "/projects/bondviz/card.png",
     screenshots: [],
-    featured: true,
+    featured: false,
     engineerNote:
       "The bond math is written by hand on continuous compounding: present value, duration, convexity, and parallel shifts over live Treasury data. The charts are drawn in D3 directly, so nothing in a charting library limits what the model can show.",
   },
@@ -209,7 +209,7 @@ export const projects: Project[] = [
     tags: ["Python", "Claude Code", "Linear", "Slack", "Ollama"],
     sourceUrl: "https://github.com/NikolayValev/Agentic-Ralph-runner",
     screenshots: [],
-    featured: true,
+    featured: false,
     engineerNote:
       "The agent loop is simple. The work is in the limits around it: one change per run, a PR that always waits for a human, and no merge or deploy permissions. Before each run a preflight checks the credentials and tools and confirms the test command exits rather than watching. If anything fails, it doesn't start. After repeated failures a circuit breaker pauses the schedule. A local Ollama model does triage so the paid model is only called for real work.",
   },
@@ -234,7 +234,7 @@ export const projects: Project[] = [
     sourceUrl: "https://github.com/NikolayValev/quitting-smoking-tracker",
     cover: "/projects/quitting-smoking-tracker/card.png",
     screenshots: [],
-    featured: true,
+    featured: false,
     engineerNote:
       "The demo and the real app share every component. Only the data source changes: a seeded fixture for /demo, user-scoped rows in Neon Postgres behind Clerk for signed-in users. That keeps the demo honest, since it is the product itself rather than a screenshot tour.",
   },
@@ -259,7 +259,7 @@ export const projects: Project[] = [
     sourceUrl: "https://github.com/NikolayValev/second-brain-ui",
     cover: "/projects/secondbrain/card.png",
     screenshots: [],
-    featured: true,
+    featured: false,
     engineerNote:
       "A FastAPI service indexes the vault and stores embeddings in Postgres with pgvector. The Next.js client is generated from the service's OpenAPI schema, so an API change fails the build instead of failing in production. Model providers share one interface, so switching between OpenAI, Anthropic, and Google is a config change.",
   },
@@ -283,7 +283,7 @@ export const projects: Project[] = [
     sourceUrl: "https://github.com/NikolayValev/mandate-zero",
     cover: "/projects/mandate-zero/card.png",
     screenshots: [],
-    featured: true,
+    featured: false,
     engineerNote:
       "The simulation is deterministic: the same seed always produces the same run, which makes it replayable and easy to test. Translations and optional auth sit outside the simulation core, so neither can affect a run.",
   },
@@ -291,11 +291,8 @@ export const projects: Project[] = [
 
 export const featuredProjects = projects.filter((p) => p.featured)
 
-/** "Building now" on the home page. */
-export const activeProjects = projects.filter((p) => p.active)
-
 /** "Everything else" on the home page. */
-export const otherProjects = projects.filter((p) => !p.active)
+export const otherProjects = projects.filter((p) => !p.featured)
 
 /** Label for the live link: games are played, everything else is opened. */
 export function liveLabel(project: Project, short = false): string {

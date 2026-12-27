@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { PageShell } from "@/components/site-header"
 import { Resume } from "@/components/resume"
-import { featuredProjects } from "@/lib/projects"
+import { projects } from "@/lib/projects"
 
 export const metadata: Metadata = {
   title: "Resume | Nikolay Valev",
@@ -17,7 +17,7 @@ export default function ResumePage() {
       <section className="mt-12">
         <h2 className="font-display text-xl uppercase md:text-2xl">Projects</h2>
         <ul className="mt-4 space-y-3">
-          {featuredProjects.map((project) => (
+          {projects.map((project) => (
             <li key={project.slug} className="flex flex-col gap-0.5 sm:flex-row sm:gap-4">
               <Link
                 href={`/projects/${project.slug}`}

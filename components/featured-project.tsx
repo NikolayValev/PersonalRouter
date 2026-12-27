@@ -35,7 +35,7 @@ export function FeaturedProject({ project }: { project: Project }) {
       </Link>
       <div className="flex flex-1 flex-col gap-3 p-5 md:p-6">
         <div className="flex gap-2">
-          <span className="wb-chip wb-chip-accent">Active</span>
+          {project.active && <span className="wb-chip wb-chip-accent">Active</span>}
           <span className="wb-chip">{TYPE_LABELS[project.type]}</span>
         </div>
         <h3 className="font-display text-[1.75rem] leading-[1.05] md:text-[2rem]">
