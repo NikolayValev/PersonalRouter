@@ -3,7 +3,7 @@ import { EmailButton } from "@/components/email-button"
 import { FeaturedProject } from "@/components/featured-project"
 import { ProjectList } from "@/components/project-list"
 import { PageShell } from "@/components/site-header"
-import { activeProjects, otherProjects } from "@/lib/projects"
+import { featuredProjects, otherProjects } from "@/lib/projects"
 
 export default function HomePage() {
   return (
@@ -28,13 +28,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      {activeProjects.length > 0 && (
-        <section id="work" aria-labelledby="building-now" className="scroll-mt-6">
-          <h2 id="building-now" className="font-display pb-4 text-[1.375rem] uppercase md:text-[1.75rem]">
-            Building now
+      {featuredProjects.length > 0 && (
+        <section id="work" aria-labelledby="featured" className="scroll-mt-6">
+          <h2 id="featured" className="font-display pb-4 text-[1.375rem] uppercase md:text-[1.75rem]">
+            Featured
           </h2>
           <div className="grid gap-6 md:grid-cols-[1.35fr_1fr] md:gap-7">
-            {activeProjects.map((project) => (
+            {featuredProjects.map((project) => (
               <FeaturedProject key={project.slug} project={project} />
             ))}
           </div>

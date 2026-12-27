@@ -63,7 +63,10 @@ export function ProjectList({ projects }: { projects: Project[] }) {
               <Link href={`/projects/${project.slug}`} className="text-base font-semibold after:absolute after:inset-0 md:text-lg">
                 {project.name}
               </Link>
-              <span className="font-label md:hidden">{TYPE_LABELS[project.type]}</span>
+              <span className="flex items-center gap-2">
+                <span className="font-label md:hidden">{TYPE_LABELS[project.type]}</span>
+                {project.active && <span className="wb-chip wb-chip-accent">Active</span>}
+              </span>
             </div>
             <p className="hidden text-[0.9375rem] leading-snug text-muted-foreground [-webkit-box-orient:vertical] [-webkit-line-clamp:2] overflow-hidden md:[display:-webkit-box]">
               {project.description}
