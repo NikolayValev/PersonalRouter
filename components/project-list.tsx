@@ -68,7 +68,7 @@ export function ProjectList({ projects }: { projects: Project[] }) {
                 {project.active && <span className="wb-chip wb-chip-accent">Active</span>}
               </span>
             </div>
-            <p className="hidden text-[0.9375rem] leading-snug text-muted-foreground [-webkit-box-orient:vertical] [-webkit-line-clamp:2] overflow-hidden md:[display:-webkit-box]">
+            <p className="col-span-2 row-start-2 line-clamp-2 text-[0.9375rem] leading-snug text-muted-foreground md:col-span-1 md:row-start-auto">
               {project.description}
             </p>
             <p className="font-label hidden leading-normal text-muted-foreground md:block">

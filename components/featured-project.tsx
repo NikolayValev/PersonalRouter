@@ -33,10 +33,20 @@ export function FeaturedProject({ project }: { project: Project }) {
       <Link href={href} tabIndex={-1} aria-hidden className="block border-b-2 border-border">
         <Media project={project} />
       </Link>
-      <div className="flex flex-1 flex-col gap-3 p-5 md:p-6">
-        <div className="flex gap-2">
+      <div className="flex flex-1 flex-col gap-3 p-4 sm:p-5 md:p-6">
+        <div className="flex items-center gap-2">
           {project.active && <span className="wb-chip wb-chip-accent">Active</span>}
           <span className="wb-chip">{TYPE_LABELS[project.type]}</span>
+          {project.sourceUrl && (
+            <TrackedProjectLink
+              href={project.sourceUrl}
+              project={project.slug}
+              destination="source"
+              className="-my-2 ml-auto inline-flex min-h-11 items-center text-[0.9375rem] font-medium hover:underline hover:underline-offset-4"
+            >
+              Source ↗
+            </TrackedProjectLink>
+          )}
         </div>
         <h3 className="font-display text-[1.75rem] leading-[1.05] md:text-[2rem]">
           <Link href={href} className="hover:underline hover:underline-offset-4">
@@ -44,7 +54,7 @@ export function FeaturedProject({ project }: { project: Project }) {
           </Link>
         </h3>
         <p className="text-base leading-relaxed text-muted-foreground">{project.description}</p>
-        <div className="mt-auto flex flex-wrap items-center gap-3 pt-2">
+        <div className="mt-auto grid grid-cols-2 gap-3 pt-2 sm:flex sm:flex-wrap">
           {project.liveUrl && (
             <TrackedProjectLink href={project.liveUrl} project={project.slug} destination="live" className="wb-btn wb-btn-ink">
               {liveLabel(project)} ↗
@@ -53,16 +63,6 @@ export function FeaturedProject({ project }: { project: Project }) {
           <Link href={href} className="wb-btn">
             How it works
           </Link>
-          {project.sourceUrl && (
-            <TrackedProjectLink
-              href={project.sourceUrl}
-              project={project.slug}
-              destination="source"
-              className="inline-flex min-h-11 items-center px-1 font-medium hover:underline hover:underline-offset-4"
-            >
-              Source ↗
-            </TrackedProjectLink>
-          )}
         </div>
       </div>
     </article>

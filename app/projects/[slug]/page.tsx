@@ -110,7 +110,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
       {images.length > 0 && <Gallery name={project.name} images={images} portrait={portrait} />}
 
-      <div className="grid gap-12 pt-12 md:grid-cols-[minmax(0,1fr)_20rem] md:gap-16 md:pt-16">
+      <div className="grid gap-10 pt-10 md:grid-cols-[minmax(0,1fr)_20rem] md:gap-16 md:pt-16">
         <div className="flex flex-col gap-10">
           {project.overview && (
             <section className="flex flex-col gap-3.5">
@@ -141,7 +141,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           )}
         </div>
 
-        <aside aria-label="Project facts" className="wb-box self-start px-5 py-2">
+        <aside aria-label="Project facts" className="wb-box order-first self-start px-5 py-2 md:sticky md:top-6 md:order-none">
           <dl>
             {facts.map((fact, i) => (
               <div
