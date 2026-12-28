@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { Download } from "lucide-react"
+import { PrintButton } from "@/components/print-button"
 import { resume } from "@/lib/resume"
 
 function Chip({ children }: { children: React.ReactNode }) {
@@ -31,11 +32,13 @@ export function Resume() {
               {link.label}
             </Link>
           ))}
-          {resume.pdfUrl && (
-            <Link href={resume.pdfUrl} target="_blank" rel="noreferrer" className="wb-btn wb-btn-accent">
+          {resume.pdfUrl ? (
+            <Link href={resume.pdfUrl} target="_blank" rel="noreferrer" className="wb-btn wb-btn-accent print:hidden">
               <Download aria-hidden className="size-4" />
               Resume PDF
             </Link>
+          ) : (
+            <PrintButton />
           )}
         </div>
       </header>

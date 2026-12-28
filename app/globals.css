@@ -212,3 +212,22 @@ html {
     transform: none;
   }
 }
+
+/* Printing (the resume's Save as PDF): always the light palette, no shadows. */
+@page {
+  margin: 0.6in;
+}
+
+@media print {
+  :root {
+    --ink: #111111;
+    --paper: #ffffff;
+    --surface: #ffffff;
+    --sunk: #f1efe9;
+    --soft-ink: #4a4740;
+  }
+  .wb-box,
+  .wb-btn {
+    box-shadow: none;
+  }
+}

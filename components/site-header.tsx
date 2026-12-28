@@ -9,7 +9,7 @@ const nav = [
 
 export function SiteHeader({ current }: { current?: string }) {
   return (
-    <header className="mx-auto w-full max-w-6xl px-4 pt-4 md:px-8 md:pt-8">
+    <header className="mx-auto print:hidden w-full max-w-6xl px-4 pt-4 md:px-8 md:pt-8">
       <div className="flex items-center justify-between gap-2 border-2 border-border bg-card py-1 pl-4 pr-1 sm:pl-5 sm:pr-2">
         <Link href="/" aria-label="Nikolay Valev, home" className="font-display py-2 text-base sm:text-lg">
           <span aria-hidden className="sm:hidden">
@@ -50,8 +50,14 @@ export function SiteHeader({ current }: { current?: string }) {
 export function PageShell({ current, children }: { current?: string; children: React.ReactNode }) {
   return (
     <div className="flex min-h-dvh flex-col bg-background text-foreground">
+      <a
+        href="#main"
+        className="wb-btn sr-only z-50 focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+      >
+        Skip to content
+      </a>
       <SiteHeader current={current} />
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-16 pt-8 md:px-8 md:pb-24 md:pt-12">{children}</main>
+      <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 pb-16 pt-8 md:px-8 md:pb-24 md:pt-12 print:p-0">{children}</main>
       <SiteFooter />
     </div>
   )

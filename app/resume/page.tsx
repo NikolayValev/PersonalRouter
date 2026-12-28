@@ -21,7 +21,7 @@ export default function ResumePage() {
             <li key={project.slug} className="flex flex-col gap-0.5 sm:flex-row sm:gap-4">
               <Link
                 href={`/projects/${project.slug}`}
-                className="w-56 shrink-0 font-semibold hover:underline hover:underline-offset-4"
+                className="wb-link w-56 shrink-0 self-start font-semibold"
               >
                 {project.name}
               </Link>
