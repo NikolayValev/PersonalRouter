@@ -143,12 +143,12 @@ export const projects: Project[] = [
     slug: "design-system",
     name: "Design System",
     description:
-      "A React component library with twelve themes, published to npm with an MCP server so coding agents can install components. This site is built on it.",
+      "A React component library with 13 themes, published to npm with an MCP server so coding agents can install components. This site is built on it.",
     overview:
-      "Components read every color, font, and spacing value from CSS variables, so a theme is a set of variables rather than a code change. There are twelve themes, each with its own light and dark palette. A hosted MCP server exposes the catalog, so Claude, Cursor, or Windsurf can find and install components directly.",
+      "Components read every color, font, and spacing value from CSS variables, so a theme is a set of variables rather than a code change. There are 13 themes, each with its own light and dark palette. A hosted MCP server exposes the catalog, so Claude, Cursor, or Windsurf can find and install components directly.",
     highlights: [
       "Colors are defined in OKLCH, with aliases that match shadcn's variable names.",
-      "Twelve themes, each with a hand-tuned light and dark palette, switchable at runtime.",
+      "13 themes, each with a hand-tuned light and dark palette, switchable at runtime.",
       "A hosted MCP server lets coding agents browse and install components.",
       "Turborepo and pnpm monorepo with Storybook visual-regression tests and semver releases.",
     ],
@@ -158,11 +158,15 @@ export const projects: Project[] = [
     tags: ["TypeScript", "React", "Tailwind", "Storybook", "Turborepo", "MCP"],
     liveUrl: "https://designsystem.nikolayvalev.com/",
     sourceUrl: "https://github.com/NikolayValev/design-system",
-    cover: "/projects/design-system/card.png",
-    screenshots: [],
+    cover: "/projects/design-system/visions.gif",
+    screenshots: [
+      "/projects/design-system/visions.gif",
+      "/projects/design-system/visions-grid.jpg",
+      "/projects/design-system/card.png",
+    ],
     featured: true,
     engineerNote:
-      "No component hardcodes a color. Everything reads semantic CSS variables defined in OKLCH, so switching between the twelve themes only swaps variables. Alongside the npm package, a hosted MCP server serves the component catalog so a coding agent can install components into a project. This site consumes the package and overrides a handful of variables for its own palette.",
+      "No component hardcodes a color. Everything reads semantic CSS variables defined in OKLCH, so switching between the 13 themes only swaps variables. Alongside the npm package, a hosted MCP server serves the component catalog so a coding agent can install components into a project. This site consumes the package and overrides a handful of variables for its own palette.",
   },
   {
     slug: "bondviz",
