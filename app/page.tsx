@@ -41,6 +41,53 @@ export default function HomePage() {
         </section>
       )}
 
+      <section
+        aria-labelledby="visions"
+        className="wb-box mt-6 grid md:mt-7 md:grid-cols-[minmax(0,1.6fr)_1fr]"
+      >
+        <a
+          href="https://designsystem.nikolayvalev.com/"
+          target="_blank"
+          rel="noreferrer"
+          tabIndex={-1}
+          aria-hidden
+          className="block border-b-2 border-border md:border-b-0 md:border-r-2"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/projects/design-system/visions-grid.jpg"
+            alt=""
+            width={1600}
+            height={1154}
+            loading="lazy"
+            className="block h-auto w-full"
+          />
+        </a>
+        <div className="flex flex-col justify-center gap-4 p-5 md:p-8">
+          <p className="font-label">Design System</p>
+          <h2 id="visions" className="font-display text-[1.5rem] uppercase leading-[1.05] md:text-[2rem]">
+            13 visions, one codebase
+          </h2>
+          <p className="leading-relaxed text-muted-foreground">
+            Every vision of the design system, each shown half in light mode and half in dark. Components only read
+            the vision&apos;s CSS variables, so all of these screens are the same code.
+          </p>
+          <div className="flex flex-wrap gap-3 pt-1">
+            <a
+              href="https://designsystem.nikolayvalev.com/playground"
+              target="_blank"
+              rel="noreferrer"
+              className="wb-btn wb-btn-ink"
+            >
+              Try the playground ↗
+            </a>
+            <Link href="/projects/design-system" className="wb-btn">
+              How it works
+            </Link>
+          </div>
+        </div>
+      </section>
+
       <section aria-label="All other projects" className="mt-14 md:mt-16">
         <ProjectList projects={otherProjects} />
       </section>
