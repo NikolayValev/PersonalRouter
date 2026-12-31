@@ -67,43 +67,20 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
   return (
     <PageShell current="/work">
-      <nav aria-label="Breadcrumb" className="font-label">
-        <Link href="/work" className="hover:underline hover:underline-offset-4">
-          Work
-        </Link>{" "}
-        / <span aria-current="page">{project.name}</span>
-      </nav>
-
-      <section className="flex flex-col gap-8 pb-10 pt-6 md:flex-row md:items-end md:justify-between md:gap-12 md:pb-12">
+      <section className="flex flex-col gap-8 pb-10 pt-2 md:flex-row md:items-end md:justify-between md:gap-12 md:pb-12">
         <div className="flex max-w-3xl flex-col gap-4">
           <PageTitle>{project.name}</PageTitle>
           <p className="text-lg leading-relaxed">{project.description}</p>
         </div>
         {(project.liveUrl || project.sourceUrl) && (
-          <div className="flex shrink-0 flex-col items-start gap-2 md:items-end">
-            {project.liveUrl ? (
-              <>
-                <TrackedProjectLink
-                  href={project.liveUrl}
-                  project={project.slug}
-                  destination="live"
-                  className="wb-btn wb-btn-accent"
-                >
-                  {liveLabel(project)} ↗
-                </TrackedProjectLink>
-                <span className="font-label text-muted-foreground">{new URL(project.liveUrl).host}</span>
-              </>
-            ) : (
-              <TrackedProjectLink
-                href={project.sourceUrl!}
-                project={project.slug}
-                destination="source"
-                className="wb-btn wb-btn-accent"
-              >
-                Source on GitHub ↗
-              </TrackedProjectLink>
-            )}
-          </div>
+          <TrackedProjectLink
+            href={(project.liveUrl ?? project.sourceUrl)!}
+            project={project.slug}
+            destination={project.liveUrl ? "live" : "source"}
+            className="wb-btn wb-btn-accent shrink-0 self-start md:self-auto"
+          >
+            {project.liveUrl ? liveLabel(project) : "Source on GitHub"} ↗
+          </TrackedProjectLink>
         )}
       </section>
 
