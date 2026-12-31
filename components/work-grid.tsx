@@ -23,7 +23,7 @@ export function WorkGrid({ projects }: { projects: Project[] }) {
       <div
         role="group"
         aria-label="Filter projects"
-        className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0"
+        className="flex flex-wrap gap-2"
       >
         {filters.map((filter) => {
           const on = active === filter.id;

@@ -12,7 +12,7 @@ const jbmono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jbmono" })
 
 export const metadata: Metadata = {
   title: "Nikolay Valev",
-  description: "Software engineer building full-stack web apps with TypeScript, React, and Next.js.",
+  description: "Frontend engineer in the New York area. Projects, notes, and resume.",
   icons: {
     // The ?v= query busts browser/CDN caches when the icon art changes but the
     // filenames stay the same. Bump it whenever the monogram is updated.
