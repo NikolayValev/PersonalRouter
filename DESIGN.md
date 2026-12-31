@@ -65,9 +65,9 @@ follow. Never give either namespace a literal color.
 ## Typography
 
 - **Display:** Archivo Black, always uppercase, tight tracking (-0.03em) and
-  leading (0.95). Page titles step from about 2.75rem on phones to 5.5–6rem on
-  desktop. Section headings use the same face at 1.25–1.75rem. Project names
-  inside boxes use it without uppercase.
+  leading. Page titles are deliberately modest: one size everywhere, 1.75rem
+  stepping to 2.25rem (`components/page-title.tsx`). The name appears once, in
+  the header. Project names inside boxes use the face without uppercase.
 - **Body:** Space Grotesk at 1rem–1.125rem, `leading-relaxed`. Long prose is
   held to about `max-w-3xl`.
 - **Label:** `.font-label`, JetBrains Mono at 0.75rem, uppercase. Used for
@@ -105,7 +105,7 @@ element still wins.
 ## Rules
 
 - **One yellow per view.** Use yellow for the single main action on a page
-  (Resume on home, Play/Open on a project page, Save as PDF on the resume),
+  (Play/Open on a project page, the active filter on Work),
   the Active chip, and text selection. Not for decoration or headings.
 - **Square and ruled.** No border radius, no blur, no gradients, no soft
   shadows. Grouping is done with a 2px rule or a `.wb-box`.

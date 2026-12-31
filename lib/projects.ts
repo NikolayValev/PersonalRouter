@@ -314,3 +314,11 @@ export function adjacentProjects(slug: string): { previous: Project; next: Proje
 export function getProject(slug: string): Project | undefined {
   return projects.find((p) => p.slug === slug)
 }
+
+/** Filters on the Work page. A filter is hidden when nothing matches it. */
+export const PROJECT_FILTERS: { id: string; label: string; types?: ProjectType[] }[] = [
+  { id: "all", label: "All" },
+  { id: "games", label: "Games", types: ["game"] },
+  { id: "apps", label: "Apps", types: ["app"] },
+  { id: "tools", label: "Tools", types: ["library", "tool", "finance"] },
+]

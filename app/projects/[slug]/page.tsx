@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { Gallery } from "@/components/gallery"
+import { PageTitle } from "@/components/page-title"
 import { PageShell } from "@/components/site-header"
 import { TrackedProjectLink } from "@/components/tracked-project-link"
 import { adjacentProjects, getProject, liveLabel, projects, STATUS_LABELS, TYPE_LABELS } from "@/lib/projects"
@@ -65,46 +66,21 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   ]
 
   return (
-    <PageShell current="/">
-      <nav aria-label="Breadcrumb" className="font-label">
-        <Link href="/#work" className="hover:underline hover:underline-offset-4">
-          Work
-        </Link>{" "}
-        / <span aria-current="page">{project.name}</span>
-      </nav>
-
-      <section className="flex flex-col gap-8 pb-10 pt-6 md:flex-row md:items-end md:justify-between md:gap-12 md:pb-12">
+    <PageShell current="/work">
+      <section className="flex flex-col gap-8 pb-10 pt-2 md:flex-row md:items-end md:justify-between md:gap-12 md:pb-12">
         <div className="flex max-w-3xl flex-col gap-4">
-          <h1 className="font-display break-words text-[clamp(2.75rem,8vw,6rem)] uppercase leading-[0.95] tracking-[-0.03em]">
-            {project.name}
-          </h1>
-          <p className="text-lg leading-relaxed md:text-xl">{project.description}</p>
+          <PageTitle>{project.name}</PageTitle>
+          <p className="text-lg leading-relaxed">{project.description}</p>
         </div>
         {(project.liveUrl || project.sourceUrl) && (
-          <div className="flex shrink-0 flex-col gap-3 md:min-w-72">
-            {project.liveUrl ? (
-              <>
-                <TrackedProjectLink
-                  href={project.liveUrl}
-                  project={project.slug}
-                  destination="live"
-                  className="wb-btn wb-btn-accent wb-btn-lg"
-                >
-                  {liveLabel(project)} ↗
-                </TrackedProjectLink>
-                <span className="font-label text-center text-muted-foreground">{new URL(project.liveUrl).host}</span>
-              </>
-            ) : (
-              <TrackedProjectLink
-                href={project.sourceUrl!}
-                project={project.slug}
-                destination="source"
-                className="wb-btn wb-btn-accent wb-btn-lg"
-              >
-                Source on GitHub ↗
-              </TrackedProjectLink>
-            )}
-          </div>
+          <TrackedProjectLink
+            href={(project.liveUrl ?? project.sourceUrl)!}
+            project={project.slug}
+            destination={project.liveUrl ? "live" : "source"}
+            className="wb-btn wb-btn-accent shrink-0 self-start md:self-auto"
+          >
+            {project.liveUrl ? liveLabel(project) : "Source on GitHub"} ↗
+          </TrackedProjectLink>
         )}
       </section>
 
