@@ -177,6 +177,45 @@ html {
     box-shadow: 6px 6px 0 var(--ink);
   }
 
+  /* Text fields. 16px, so iOS doesn't zoom in on focus. */
+  .wb-input {
+    width: 100%;
+    padding-inline: 0.75rem;
+    border: 2px solid var(--ink);
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 1rem;
+  }
+  .wb-input::placeholder {
+    color: var(--soft-ink);
+    opacity: 1;
+  }
+
+  /* A slider: 2px ink track, square yellow handle, 44px tall to grab. */
+  .wb-range {
+    appearance: none;
+    width: 100%;
+    height: 2.75rem;
+    background: linear-gradient(var(--ink), var(--ink)) center / 100% 2px no-repeat;
+    cursor: pointer;
+  }
+  .wb-range::-webkit-slider-thumb {
+    appearance: none;
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 2px solid var(--ink);
+    border-radius: 0;
+    background: var(--highlight);
+  }
+  .wb-range::-moz-range-thumb {
+    box-sizing: border-box;
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 2px solid var(--ink);
+    border-radius: 0;
+    background: var(--highlight);
+  }
+
   .wb-chip {
     display: inline-flex;
     align-items: center;

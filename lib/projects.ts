@@ -26,7 +26,7 @@ export interface Project {
   imageOrientation?: "landscape" | "portrait"
   /** Leads the home page as a large card. */
   featured: boolean
-  /** Implementation notes, shown on the project page and on /engineering. */
+  /** Implementation notes, shown on the project page. */
   engineerNote?: string
 }
 

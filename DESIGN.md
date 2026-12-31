@@ -79,7 +79,7 @@ All shared classes sit in `@layer components` so a Tailwind utility on the same
 element still wins.
 
 - **`.wb-box`:** surface fill, 2px ink border, 5px hard shadow. Featured cards,
-  the project list, the facts panel, the previous/next nav, engineering notes.
+  the project list, the facts panel, the previous/next nav, the engineering demos.
 - **`.wb-btn`:** 44px minimum height, 2px border, 3px shadow. On hover it moves
   up-left 1px with the shadow growing; on press it moves into its shadow.
   Variants: `.wb-btn-accent` (yellow, the one main action on a page),
@@ -89,6 +89,9 @@ element still wins.
   Active chip.
 - **`.wb-link`:** 2px underline that turns yellow on hover. Used for the
   current nav item and for inline links that must look like links.
+- **`.wb-input`:** text field, 2px border on paper, 16px text. **`.wb-range`:**
+  slider with a 2px track and a square yellow handle. Both are used by the
+  demos on Engineering.
 - **Filter buttons** on the home list are the design system's `Button`
   component, styled entirely by the `--vde-*` tokens above.
 
@@ -106,7 +109,8 @@ element still wins.
 
 - **One yellow per view.** Use yellow for the single main action on a page
   (Play/Open on a project page, the active filter on Work),
-  the Active chip, and text selection. Not for decoration or headings.
+  the Active chip, text selection, and the live value in a demo
+  (the slider and its marker, the matched words in the quote check). Not for decoration or headings.
 - **Square and ruled.** No border radius, no blur, no gradients, no soft
   shadows. Grouping is done with a 2px rule or a `.wb-box`.
 - **Only buttons move.** Boxes and rows never translate; rows change their
