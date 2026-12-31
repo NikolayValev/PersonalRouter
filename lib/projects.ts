@@ -49,15 +49,15 @@ export const projects: Project[] = [
     slug: "agora",
     name: "Agora",
     description:
-      "Short philosophy sessions on Plato and the Stoics. Read the passage, map the argument, then defend it to a tutor that can only quote the real text.",
+      "Short philosophy lessons on Plato and the Stoics. You read a passage, map the argument, and talk it through with a tutor that can only quote the text.",
     overview:
-      "Each session takes ten to fifteen minutes. You read a public-domain translation, build an argument map from a deck of claim cards, and talk it through with a Socratic tutor. The cards then go into spaced review. The first track has nine sessions, from the Euthyphro to Marcus Aurelius. Built with Expo; the web version is live now.",
+      "Each session takes ten to fifteen minutes. You read a public-domain translation, lay out the argument with claim cards, and discuss it with a tutor. The cards then go into spaced review. The first track runs from the Euthyphro to Marcus Aurelius. It's built with Expo, and the web version is live.",
     highlights: [
-      "The tutor quotes by citing a passage ID. The server checks every quote against that passage and repairs, re-cites, or removes it before the reader sees it.",
-      "An adversarial model in CI fabricates quotes and leaks answers on purpose across 78 scenarios. None of its unsafe replies reach the screen.",
-      "Works offline on SQLite, including in the browser via WebAssembly. Sync uses grow-only sets and last-writer-wins registers, so it cannot conflict.",
-      "Review schedules are never synced. Each device replays the review log, so two phones that studied offline end up with the same schedule.",
-      "About 210 tests, including the database migrations and row-level security run in PGlite.",
+      "The tutor has to cite the passage it quotes. The server checks each quote against that passage and fixes or removes it before it's shown.",
+      "In CI, a second model tries to get the tutor to misquote or give answers away, and the test fails if one of those replies would reach the screen.",
+      "Works offline on SQLite, in the browser too through WebAssembly. Sync uses grow-only sets and last-writer-wins registers, so edits can't conflict.",
+      "Review schedules aren't synced. Each device rebuilds them from the review log, so two phones used offline end up with the same schedule.",
+      "Tests cover the database migrations and row-level security, run against PGlite.",
     ],
     type: "app",
     status: "live",
@@ -70,7 +70,7 @@ export const projects: Project[] = [
     screenshots: ["/projects/agora/loop.png", "/projects/agora/app.png", "/projects/agora/dark.png"],
     featured: true,
     engineerNote:
-      "The model can only quote by citing a segment ID. Before a reply reaches the client, the server finds each quotation in the cited text and either keeps it, repairs it to the translation's wording, re-cites it, or strips it. Replies that give away a step the learner hasn't reached are retried once, then replaced by a scripted tutor. On the data side, every write goes to on-device SQLite first. Replicated tables are grow-only sets or last-writer-wins registers stamped with a hybrid logical clock, and review state is derived on each device from the event log rather than synced. A seeded randomised test runs three devices with skewed clocks through offline periods and checks that they converge.",
+      "The model can only quote by citing a segment ID. Before a reply goes out, the server looks up each quote in the cited text and keeps it, corrects it to the translation's wording, points it at the right segment, or drops it. If a reply gives away a step the learner hasn't reached, it's retried once and then replaced with a scripted line. On the data side, every write goes to on-device SQLite first. Replicated tables are grow-only sets or last-writer-wins registers stamped with a hybrid logical clock, and review state is derived on each device from the event log rather than synced. A seeded random test puts three devices with skewed clocks through offline periods and checks that they end up in the same state.",
   },
   {
     slug: "cultivator",
@@ -109,7 +109,7 @@ export const projects: Project[] = [
     description:
       "An idle RPG where your adventurer ages in real time and keeps diving deeper until their lifespan runs out. Each death funds upgrades for the next life.",
     overview:
-      "You send an adventurer into a chain of sixteen dungeons. They age, pick up traits, and push deeper until they die of old age. What they earn carries over as “legacy ash” for permanent unlocks. It runs in the browser and as a mobile app through Capacitor.",
+      "You send an adventurer into a chain of dungeons. They age, pick up traits, and push deeper until they die of old age. What they earn carries over as “legacy ash” for permanent unlocks. It runs in the browser and as a mobile app through Capacitor.",
     highlights: [
       "Health is lifespan. A run is one lifetime, and the character dies when it runs out, not from damage.",
       "Three legacy paths, each with its own talent tree.",
@@ -137,20 +137,20 @@ export const projects: Project[] = [
     imageOrientation: "portrait",
     featured: false,
     engineerNote:
-      "All game logic is one pure, event-sourced reducer with no Phaser dependency, so it runs headless in Node. The RNG is seeded, which means the same seed and events always give the same result. That makes offline catch-up trustworthy and lets a balance simulator run the real game across many seeds and strategies. Saves are versioned and migrated field by field. There are 170+ Vitest unit tests and a Playwright suite, which also produces the screenshots on this page.",
+      "All game logic is one pure, event-sourced reducer with no Phaser dependency, so it runs headless in Node. The RNG is seeded, which means the same seed and events always give the same result. That makes offline catch-up trustworthy and lets a balance simulator run the real game across many seeds and strategies. Saves are versioned and migrated field by field. Vitest covers the logic, and a Playwright suite drives the game in a browser; it also took the screenshots on this page.",
   },
   {
     slug: "design-system",
     name: "Design System",
     description:
-      "A React component library with 13 themes, published to npm with an MCP server so coding agents can install components. This site is built on it.",
+      "A React component library with 13 themes. It's on npm, and a hosted MCP server lets coding agents install components. This site uses it.",
     overview:
-      "Components read every color, font, and spacing value from CSS variables, so a theme is a set of variables rather than a code change. There are 13 themes, each with its own light and dark palette. A hosted MCP server exposes the catalog, so Claude, Cursor, or Windsurf can find and install components directly.",
+      "Components take every color, font, and spacing value from CSS variables, so a theme is a set of variables, not a code change. Each of the 13 themes has a light and a dark palette. A hosted MCP server lists the components, so tools like Claude Code or Cursor can install them.",
     highlights: [
       "Colors are defined in OKLCH, with aliases that match shadcn's variable names.",
-      "13 themes, each with a hand-tuned light and dark palette, switchable at runtime.",
+      "13 themes, each with light and dark palettes, switchable at runtime.",
       "A hosted MCP server lets coding agents browse and install components.",
-      "Turborepo and pnpm monorepo with Storybook visual-regression tests and semver releases.",
+      "A Turborepo and pnpm monorepo, with Storybook visual-regression tests and versioned releases.",
     ],
     active: true,
     type: "library",
@@ -167,7 +167,7 @@ export const projects: Project[] = [
     ],
     featured: true,
     engineerNote:
-      "No component hardcodes a color. Everything reads semantic CSS variables defined in OKLCH, so switching between the 13 themes only swaps variables. Alongside the npm package, a hosted MCP server serves the component catalog so a coding agent can install components into a project. This site consumes the package and overrides a handful of variables for its own palette.",
+      "No component hardcodes a color. Everything reads named CSS variables defined in OKLCH, so switching themes only swaps variables. Besides the npm package, a hosted MCP server serves the component list so a coding agent can add components to a project. This site uses the package and overrides a few variables for its own look.",
   },
   {
     slug: "bondviz",
@@ -175,7 +175,7 @@ export const projects: Project[] = [
     description:
       "Plots the U.S. Treasury yield curve from live data and prices bonds: present value, duration, convexity, and parallel-shift scenarios.",
     overview:
-      "A fixed-income research tool. It pulls live Treasury data, draws the yield curve, and prices bonds using continuous compounding. It also includes a portfolio view and a PCA breakdown of how the curve moves.",
+      "A tool for looking at Treasury yields. It pulls live data, draws the yield curve, and prices bonds with continuous compounding. There's also a portfolio view and a PCA breakdown of how the curve moves.",
     highlights: [
       "Live Treasury data drives the yield curve.",
       "Present value, duration, convexity, and parallel-shift scenarios.",
@@ -192,7 +192,7 @@ export const projects: Project[] = [
     screenshots: [],
     featured: false,
     engineerNote:
-      "The bond math is written by hand on continuous compounding: present value, duration, convexity, and parallel shifts over live Treasury data. The charts are drawn in D3 directly, so nothing in a charting library limits what the model can show.",
+      "The bond math is written by hand on continuous compounding: present value, duration, convexity, and parallel shifts over live Treasury data. The charts are drawn in D3 directly rather than with a charting library.",
   },
   {
     slug: "ralph",
@@ -224,9 +224,9 @@ export const projects: Project[] = [
     description:
       "Tracks your smoke-free streak, health and savings milestones, and helps with cravings. There's a public demo that needs no account.",
     overview:
-      "Log your streak and see the health and money you've recovered over time. When a craving hits, there are breathing exercises and step-by-step coping prompts. The same codebase runs a public demo with 90 days of seeded data and a signed-in mode backed by Postgres.",
+      "Log your streak and see the health and money you've recovered over time. When a craving hits, there are breathing exercises and step-by-step coping prompts. The same code runs a public demo on sample data and a signed-in mode backed by Postgres.",
     highlights: [
-      "Public demo at /demo with the full interface on seeded data.",
+      "A public demo at /demo with the full interface on sample data.",
       "Signed-in mode stores each user's logs in Neon Postgres, behind Clerk.",
       "Streaks, health milestones, and money saved.",
       "Breathing exercises and coping steps for cravings.",
@@ -241,7 +241,7 @@ export const projects: Project[] = [
     screenshots: [],
     featured: false,
     engineerNote:
-      "The demo and the real app share every component. Only the data source changes: a seeded fixture for /demo, user-scoped rows in Neon Postgres behind Clerk for signed-in users. That keeps the demo honest, since it is the product itself rather than a screenshot tour.",
+      "The demo and the real app share every component. Only the data source changes: a seeded fixture for /demo, user-scoped rows in Neon Postgres behind Clerk for signed-in users. So the demo is the real app, not a tour.",
   },
   {
     slug: "secondbrain",

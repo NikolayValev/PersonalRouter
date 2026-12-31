@@ -41,7 +41,7 @@ export const resume: Resume = {
   title: "Software Engineer",
   location: "New York metro area",
   summary:
-    "Frontend engineer with full-stack experience. At Medscape I build and maintain a Vue 3 design system used across a dozen sites. Outside work I build and run my own projects, from games to a bond-pricing tool to the component library this site uses.",
+    "Frontend engineer who also works across the stack. At Medscape I build and maintain a Vue 3 design system used on about a dozen sites. In my own time I build games, a bond-pricing tool, and the component library this site runs on.",
   skills: [
     {
       label: "Languages",
@@ -71,10 +71,10 @@ export const resume: Resume = {
       period: "Oct 2022 – Present",
       location: "Newark, New Jersey",
       bullets: [
-        "Architected a Vue 3 design system deployed across 3 affiliates and 12 sites with multi-CMS integration (Medscape, Univadis, JIM); slot-based components and cross-site theming cut content-integration time by 25%.",
-        "Spearheaded a Vue 2 → Vue 3 migration across a large multi-site codebase, improving build performance, bundle size, and developer experience.",
-        "Led a mobile infinite-scroll experience built on virtual scrolling and micro-frontend lazy loading, lifting user retention 20% and engagement 15%.",
-        "Hardened quality and automated deploys via GitLab CI/CD with Jest, ESLint, and Prettier, reducing deployment errors 40%.",
+        "Built a Vue 3 design system used by 3 affiliates and 12 sites (Medscape, Univadis, JIM) across several CMSs. Slot-based components and shared theming cut content-integration time by 25%.",
+        "Led the Vue 2 to Vue 3 migration of a large multi-site codebase, which brought faster builds and smaller bundles.",
+        "Built mobile infinite scroll with virtual scrolling and lazy-loaded micro-frontends. Retention went up 20% and engagement 15%.",
+        "Automated deploys in GitLab CI/CD with Jest, ESLint, and Prettier checks, which cut deployment errors by 40%.",
       ],
     },
     {
@@ -83,8 +83,8 @@ export const resume: Resume = {
       period: "May 2022 – Oct 2022",
       location: "Brooklyn, New York",
       bullets: [
-        "Built the company's first recurring revenue stream — an affiliate ticketing integration across Ticketmaster, SeatGeek, and two more platforms — enabling client discount codes and a repeatable B2B sales channel.",
-        "Shipped custom React components for creator-facing features, scoping and delivering with PMs inside sprint cycles.",
+        "Built an affiliate ticketing integration with Ticketmaster, SeatGeek, and two other platforms. It let clients offer discount codes and became the company's first recurring revenue.",
+        "Built React components for creator-facing features, working with PMs in sprints.",
       ],
     },
     {
@@ -93,8 +93,8 @@ export const resume: Resume = {
       period: "Sep 2018 – May 2022",
       location: "Mahwah, New Jersey",
       bullets: [
-        "Automated management of 20K+ network devices with PHP/Cisco CLI scripting, eliminating manual configuration across campus systems.",
-        "Deployed campus-wide network infrastructure (APs, VLANs, DHCP) serving 6K+ users with 100% uptime over four years.",
+        "Wrote PHP and Cisco CLI scripts to manage 20K+ network devices, replacing manual configuration.",
+        "Set up campus network infrastructure (access points, VLANs, DHCP) for 6K+ users.",
       ],
     },
   ],
