@@ -1,12 +1,13 @@
 import type { Metadata } from "next"
-import { PageTitle } from "@/components/page-title"
+import { Suspense } from "react"
+import { PageTitle } from "@/components/headings"
 import { PageShell } from "@/components/site-header"
-import { WorkGrid } from "@/components/work-grid"
-import { projects } from "@/lib/projects"
+import { FilteredWork, Work } from "@/components/work-grid"
 
 export const metadata: Metadata = {
-  title: "Work | Nikolay Valev",
-  description: "Every project, most of them live.",
+  title: "Work",
+  description: "Games, apps and tools by Nikolay Valev. Most of them are live.",
+  alternates: { canonical: "/work" },
 }
 
 export default function WorkPage() {
@@ -14,7 +15,9 @@ export default function WorkPage() {
     <PageShell current="/work">
       <div className="flex flex-col gap-8">
         <PageTitle>Work</PageTitle>
-        <WorkGrid projects={projects} />
+        <Suspense fallback={<Work active={null} />}>
+          <FilteredWork />
+        </Suspense>
       </div>
     </PageShell>
   )

@@ -1,35 +1,17 @@
 import type { Metadata } from "next"
-import Link from "next/link"
-import { PageShell } from "@/components/site-header"
 import { Resume } from "@/components/resume"
-import { projects } from "@/lib/projects"
+import { PageShell } from "@/components/site-header"
 
 export const metadata: Metadata = {
-  title: "Resume | Nikolay Valev",
-  description: "Resume and projects.",
+  title: "Resume",
+  description: "Nikolay Valev’s experience, skills, education and projects.",
+  alternates: { canonical: "/resume" },
 }
 
 export default function ResumePage() {
   return (
     <PageShell current="/resume">
       <Resume />
-
-      <section className="mt-12">
-        <h2 className="font-display text-xl uppercase md:text-2xl">Projects</h2>
-        <ul className="mt-4 space-y-3">
-          {projects.map((project) => (
-            <li key={project.slug} className="flex flex-col gap-0.5 sm:flex-row sm:gap-4">
-              <Link
-                href={`/projects/${project.slug}`}
-                className="wb-link w-56 shrink-0 self-start font-semibold"
-              >
-                {project.name}
-              </Link>
-              <span className="text-muted-foreground">{project.description}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
     </PageShell>
   )
 }

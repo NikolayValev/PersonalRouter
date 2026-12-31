@@ -9,9 +9,9 @@ const nav = [
 
 export function SiteHeader({ current }: { current?: string }) {
   return (
-    <header className="mx-auto print:hidden w-full max-w-6xl px-4 pt-4 md:px-8 md:pt-8">
-      <div className="flex items-center justify-between gap-2 border-2 border-border bg-card py-1 pl-4 pr-1 sm:pl-5 sm:pr-2">
-        <Link href="/" aria-label="Nikolay Valev, home" className="font-display py-2 text-base sm:text-lg">
+    <header className="mx-auto w-full max-w-6xl px-4 pt-4 md:px-8 md:pt-8 print:hidden">
+      <div className="flex items-center justify-between gap-1 border-2 border-border bg-card py-1 pl-4 pr-1.5 sm:pl-5">
+        <Link href="/" aria-label="Nikolay Valev, home" className="font-display -ml-2 inline-flex min-h-11 items-center px-2 text-base sm:text-lg">
           <span aria-hidden className="sm:hidden">
             NV
           </span>
@@ -25,7 +25,7 @@ export function SiteHeader({ current }: { current?: string }) {
               key={item.href}
               href={item.href}
               aria-current={current === item.match ? "page" : undefined}
-              className={`inline-flex min-h-11 items-center px-2.5 sm:px-3.5 ${
+              className={`inline-flex min-h-11 items-center px-2 min-[360px]:px-2.5 sm:px-3.5 ${
                 current === item.match ? "wb-link" : "hover:underline hover:underline-offset-4"
               }`}
             >
@@ -57,7 +57,9 @@ export function PageShell({ current, children }: { current?: string; children: R
         Skip to content
       </a>
       <SiteHeader current={current} />
-      <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 pb-16 pt-8 md:px-8 md:pb-24 md:pt-12 print:p-0">{children}</main>
+      <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 pb-16 pt-8 md:px-8 md:pb-24 md:pt-12 print:max-w-none print:p-0">
+        {children}
+      </main>
       <SiteFooter />
     </div>
   )
