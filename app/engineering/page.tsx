@@ -4,13 +4,14 @@ import { BondDemo } from "@/components/demos/bond-demo"
 import { CharacterDemo } from "@/components/demos/character-demo"
 import { QuoteDemo } from "@/components/demos/quote-demo"
 import { ThemeDemo } from "@/components/demos/theme-demo"
-import { PageTitle } from "@/components/page-title"
+import { PageTitle } from "@/components/headings"
 import { PageShell } from "@/components/site-header"
 import { getProject } from "@/lib/projects"
 
 export const metadata: Metadata = {
-  title: "Engineering | Nikolay Valev",
+  title: "Engineering",
   description: "A few ideas from my projects, small enough to try on the page.",
+  alternates: { canonical: "/engineering" },
 }
 
 /** One idea each: a title, a sentence, and something to try. */

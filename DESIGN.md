@@ -66,12 +66,12 @@ follow. Never give either namespace a literal color.
 
 - **Display:** Archivo Black, always uppercase, tight tracking (-0.03em) and
   leading. Page titles are deliberately modest: one size everywhere, 1.75rem
-  stepping to 2.25rem (`components/page-title.tsx`). The name appears once, in
+  stepping to 2.25rem (`components/headings.tsx`). The name appears once, in
   the header. Project names inside boxes use the face without uppercase.
 - **Body:** Space Grotesk at 1rem–1.125rem, `leading-relaxed`. Long prose is
-  held to about `max-w-3xl`.
+  held to 68 characters.
 - **Label:** `.font-label`, JetBrains Mono at 0.75rem, uppercase. Used for
-  eyebrows, breadcrumbs, counters (`01`, `02 / 04`), project type, and stacks.
+  small section labels, facts, dates, project type, and stacks.
 
 ## Components
 
@@ -92,8 +92,12 @@ element still wins.
 - **`.wb-input`:** text field, 2px border on paper, 16px text. **`.wb-range`:**
   slider with a 2px track and a square yellow handle. Both are used by the
   demos on Engineering.
-- **Filter buttons** on the home list are the design system's `Button`
-  component, styled entirely by the `--vde-*` tokens above.
+- **Filter buttons** on Work are `.wb-btn`, with `.wb-btn-accent` on the selected
+  one.
+- **Screenshots** (`components/screenshot-image.tsx`) always sit in a box with a
+  fixed shape, so nothing moves while they load. Shapes are chosen so no screen
+  is cut at the sides; crops only run off the bottom. Animated ones have a still
+  for reduced motion.
 
 ## Layout
 
@@ -101,6 +105,9 @@ element still wins.
   main column and footer all share it.
 - The header is a bordered bar: "NV" on phones, the full name from `sm` up.
   GitHub joins the nav from `sm` up.
+- Two columns on project pages, and the four-column project list, start at `lg`.
+  Tablets get the stacked version.
+- The resume is one grid: a 13rem column for dates, labels and names, then text.
 - A "Skip to content" link appears on keyboard focus.
 - Page structure, top to bottom: header bar → page title block → content →
   footer rule.

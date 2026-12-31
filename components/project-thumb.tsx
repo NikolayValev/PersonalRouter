@@ -1,31 +1,38 @@
+import { ScreenshotImage } from "@/components/screenshot-image"
 import type { Project } from "@/lib/projects"
 
 /**
- * A 16:10 thumbnail. Phone screenshots sit side by side on a dark strip,
- * landscape images are cropped from the top, and projects without a UI get a
- * plain typographic panel rather than borrowed imagery.
+ * Fills its box with the project's first screenshot. Phone screenshots stand
+ * in a pair and run off the bottom edge. A project with nothing to show
+ * says what it does instead of borrowing an image.
  */
-export function ProjectThumb({ project }: { project: Project }) {
-  const portrait = project.imageOrientation === "portrait" && (project.screenshots?.length ?? 0) > 0
-  const src = project.cardImage ?? project.cover
+export function ProjectThumb({ project, eager }: { project: Project; eager?: boolean }) {
+  const [first] = project.screenshots
 
-  return (
-    <div className="relative aspect-[16/10] w-full overflow-hidden bg-muted">
-      {portrait ? (
-        <div className="flex h-full items-center justify-center gap-2 bg-[#1b1712]">
-          {project.screenshots!.slice(0, 3).map((shot) => (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img key={shot} src={shot} alt="" loading="lazy" className="block h-[86%] w-auto" />
-          ))}
-        </div>
-      ) : src ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={src} alt="" loading="lazy" className="block h-full w-full object-cover object-top" />
-      ) : (
-        <div className="flex h-full items-center justify-center">
-          <span className="font-label text-muted-foreground">No interface · runs headless</span>
-        </div>
-      )}
-    </div>
-  )
+  if (!first) {
+    return (
+      <div className="flex size-full items-center justify-center bg-muted px-4">
+        <p className="font-label text-center text-muted-foreground">Ticket → change → pull request</p>
+      </div>
+    )
+  }
+
+  if (project.phone) {
+    return (
+      <div className="grid size-full grid-cols-2 gap-[6%] overflow-hidden bg-muted px-[13%] pt-[6%]">
+        {project.screenshots.slice(0, 2).map((shot) => (
+          <ScreenshotImage
+            key={shot.src}
+            shot={shot}
+            alt=""
+            eager={eager}
+            className="block w-full border-2 border-b-0 border-border"
+          />
+        ))}
+      </div>
+    )
+  }
+
+  const shot = project.thumb ? { src: project.thumb, alt: "" } : first
+  return <ScreenshotImage shot={shot} alt="" eager={eager} className="block size-full object-cover object-top" />
 }

@@ -8,7 +8,7 @@ export function SiteFooter() {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="print:hidden mx-auto w-full max-w-6xl px-4 pb-8 md:px-8">
+    <footer className="mx-auto w-full max-w-6xl px-4 pb-8 md:px-8 print:hidden">
       <div className="flex flex-col gap-3 border-t-2 border-border pt-5 text-sm sm:flex-row-reverse sm:items-center sm:justify-between">
         <div className="flex flex-wrap gap-x-6 gap-y-1 font-medium">
           {links.map((link) => (

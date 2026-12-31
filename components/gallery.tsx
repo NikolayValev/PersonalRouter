@@ -1,123 +1,104 @@
-"use client";
+"use client"
 
-import { useRef, useState } from "react";
+import { useRef, useState } from "react"
+import { ScreenshotImage } from "@/components/screenshot-image"
+import type { Project } from "@/lib/projects"
 
-interface GalleryProps {
-  name: string;
-  images: string[];
-  portrait: boolean;
+const RATIOS = { "16/10": "aspect-[16/10]", "10/7": "aspect-[10/7]", "28/15": "aspect-[28/15]" }
+
+/** Columns, by how many screenshots there are. Phone screenshots never stack. */
+function columns(count: number, phone: boolean) {
+  if (count === 1) return ""
+  if (count === 2) return "sm:grid-cols-2"
+  if (count === 3) return phone ? "grid-cols-3" : "sm:grid-cols-3"
+  return "grid-cols-2 sm:grid-cols-4"
 }
 
-const pad = (n: number) => String(n).padStart(2, "0");
-
 /**
- * A row of screenshots. Clicking one opens it large in a native <dialog>,
- * which brings focus trapping and Escape-to-close; the arrow keys step through
- * while it is open.
+ * A project's screenshots, cropped to one shape so the rows line up. Clicking
+ * one shows it whole in a native <dialog>, which brings focus handling and
+ * Escape-to-close; the arrow keys step through.
  */
-export function Gallery({ name, images, portrait }: GalleryProps) {
-  const dialog = useRef<HTMLDialogElement>(null);
-  const [index, setIndex] = useState(0);
-  const total = images.length;
+export function Gallery({ project }: { project: Project }) {
+  const { name, screenshots, phone = false, galleryRatio = "16/10" } = project
+  const dialog = useRef<HTMLDialogElement>(null)
+  const [index, setIndex] = useState(0)
+  const total = screenshots.length
 
   const open = (i: number) => {
-    setIndex(i);
-    dialog.current?.showModal();
-  };
-  const step = (by: number) => setIndex((i) => (i + by + total) % total);
-
-  // Everything is visible at once: phone screenshots four to a row, landscape
-  // images two or three to a row, all cropped to one shape so rows line up.
-  // The lightbox shows each image whole.
-  const gridClass = portrait
-    ? "grid grid-cols-2 gap-4 sm:grid-cols-4 md:gap-5"
-    : total === 1
-      ? ""
-      : `grid gap-4 sm:grid-cols-2 md:gap-5 ${total >= 3 ? "lg:grid-cols-3" : ""}`;
+    setIndex(i)
+    dialog.current?.showModal()
+  }
+  const step = (by: number) => setIndex((i) => (i + by + total) % total)
+  const ratio = phone ? "aspect-[4/5]" : RATIOS[galleryRatio]
 
   return (
     <>
-      <ul className={gridClass}>
-        {images.map((src, i) => (
-          <li key={src}>
+      <ul className={`grid gap-3 sm:gap-4 lg:gap-6 ${columns(total, phone)}`}>
+        {screenshots.map((shot, i) => (
+          <li key={shot.src}>
             <button
               type="button"
               onClick={() => open(i)}
-              aria-label={`Enlarge screenshot ${i + 1} of ${total}`}
-              className="block w-full cursor-zoom-in border-2 border-border bg-[#1b1712]"
+              aria-label={`Enlarge: ${shot.alt}`}
+              className="block w-full cursor-zoom-in border-2 border-border bg-muted"
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={src}
-                alt={`${name} screenshot ${i + 1}`}
-                loading={i < 2 ? "eager" : "lazy"}
-                className={
-                  portrait
-                    ? "block aspect-[6/11] w-full object-cover object-top"
-                    : total === 1
-                      ? "block h-auto w-full"
-                      : "block aspect-[16/10] w-full object-cover object-top"
-                }
+              <ScreenshotImage
+                shot={shot}
+                alt=""
+                eager
+                className={`block w-full object-cover object-top ${ratio}`}
               />
             </button>
           </li>
         ))}
       </ul>
 
+      {/* One fixed size, so the buttons stay put while stepping through. */}
       <dialog
         ref={dialog}
         aria-label={`${name} screenshots`}
-        onKeyDown={(e) => {
-          if (e.key === "ArrowRight") step(1);
-          if (e.key === "ArrowLeft") step(-1);
+        onKeyDown={(event) => {
+          if (event.key === "ArrowRight") step(1)
+          if (event.key === "ArrowLeft") step(-1)
         }}
-        onClick={(e) => {
-          // A click on the backdrop (the dialog element itself) closes it.
-          if (e.target === dialog.current) dialog.current.close();
+        onClick={(event) => {
+          // A click beside the image closes it, as a click outside would.
+          if (event.target instanceof HTMLElement && event.target.dataset.close !== undefined) dialog.current?.close()
         }}
-        className="m-auto max-h-[94dvh] max-w-[94vw] border-2 border-border bg-card p-0 text-foreground shadow-[6px_6px_0_var(--ink)] backdrop:bg-black/75"
+        data-close
+        className="m-0 size-full max-h-none max-w-none flex-col bg-background p-4 text-foreground backdrop:bg-background open:flex sm:p-6"
       >
-        <div className="flex items-center justify-between gap-4 border-b-2 border-border px-3 py-1.5">
-          <span className="font-label" aria-live="polite">
-            {pad(index + 1)} / {pad(total)}
-          </span>
-          <div className="flex gap-1.5">
+        <div className="flex shrink-0 justify-between gap-3">
+          <div className="flex gap-3">
             {total > 1 && (
               <>
-                <button
-                  type="button"
-                  onClick={() => step(-1)}
-                  className="wb-btn min-h-10 px-3"
-                  aria-label="Previous screenshot"
-                >
+                <button type="button" onClick={() => step(-1)} className="wb-btn w-11 px-0" aria-label="Previous screenshot">
                   ←
                 </button>
-                <button
-                  type="button"
-                  onClick={() => step(1)}
-                  className="wb-btn min-h-10 px-3"
-                  aria-label="Next screenshot"
-                >
+                <button type="button" onClick={() => step(1)} className="wb-btn w-11 px-0" aria-label="Next screenshot">
                   →
                 </button>
               </>
             )}
-            <button
-              type="button"
-              onClick={() => dialog.current?.close()}
-              className="wb-btn min-h-10 px-3"
-            >
-              Close
-            </button>
           </div>
+          <button type="button" onClick={() => dialog.current?.close()} className="wb-btn">
+            Close
+          </button>
         </div>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={images[index]}
-          alt={`${name} screenshot ${index + 1}`}
-          className="block max-h-[calc(94dvh-4rem)] w-auto max-w-full bg-[#1b1712] object-contain"
-        />
+        <div data-close className="flex min-h-0 flex-1 items-center justify-center pt-4 sm:pt-6">
+          <ScreenshotImage
+            key={screenshots[index].src}
+            shot={screenshots[index]}
+            className="block max-h-full max-w-full border-2 border-border"
+          />
+        </div>
+        {total > 1 && (
+          <p className="sr-only" aria-live="polite">
+            Screenshot {index + 1} of {total}
+          </p>
+        )}
       </dialog>
     </>
-  );
+  )
 }

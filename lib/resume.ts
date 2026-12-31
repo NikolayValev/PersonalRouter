@@ -4,7 +4,7 @@ export interface ResumeExperience {
   role: string
   org: string
   period: string
-  location?: string
+  location: string
   bullets: string[]
 }
 
@@ -12,7 +12,7 @@ export interface ResumeEducation {
   credential: string
   institution: string
   period: string
-  note?: string
+  note: string
 }
 
 export interface ResumeSkillGroup {
@@ -20,28 +20,27 @@ export interface ResumeSkillGroup {
   items: string[]
 }
 
-export interface ResumeLink {
-  label: string
-  href: string
-}
-
 export interface Resume {
   name: string
-  title: string
-  location: string
+  /** Printed under the name. On screen the footer has these. */
+  contact: string[]
   summary: string
   skills: ResumeSkillGroup[]
   experience: ResumeExperience[]
   education: ResumeEducation[]
-  links: ResumeLink[]
 }
 
 export const resume: Resume = {
   name: "Nikolay Valev",
-  title: "Software Engineer",
-  location: "New York metro area",
+  contact: [
+    "New York metro area",
+    "hello@nikolayvalev.com",
+    "nikolayvalev.com",
+    "github.com/NikolayValev",
+    "linkedin.com/in/nikolayvalev",
+  ],
   summary:
-    "Frontend engineer who also works across the stack. At Medscape I build and maintain a Vue 3 design system used on about a dozen sites. In my own time I build games, a bond-pricing tool, and the component library this site runs on.",
+    "Frontend engineer who also works across the stack. At Medscape I build and maintain a Vue 3 design system used on about a dozen sites. In my own time I build games, a bond pricer, and the component library this site runs on.",
   skills: [
     {
       label: "Languages",
@@ -83,7 +82,7 @@ export const resume: Resume = {
       period: "May 2022 – Oct 2022",
       location: "Brooklyn, New York",
       bullets: [
-        "Built an affiliate ticketing integration with Ticketmaster, SeatGeek, and two other platforms. It let clients offer discount codes and became the company's first recurring revenue.",
+        "Built an affiliate ticketing integration with Ticketmaster, SeatGeek, and two other platforms. It let clients offer discount codes and became the company’s first recurring revenue.",
         "Built React components for creator-facing features, working with PMs in sprints.",
       ],
     },
@@ -103,12 +102,7 @@ export const resume: Resume = {
       credential: "B.S. Computer Science, Minor in Mathematics",
       institution: "Ramapo College of New Jersey",
       period: "2018 – 2022",
-      note: "Cum Laude, GPA 3.5 · Dean's List · Presidential Scholar",
+      note: "Cum laude, GPA 3.5. Dean’s List, Presidential Scholar.",
     },
-  ],
-  links: [
-    { label: "GitHub", href: "https://github.com/NikolayValev" },
-    { label: "LinkedIn", href: "https://linkedin.com/in/nikolayvalev" },
-    { label: "Email", href: "mailto:hello@nikolayvalev.com" },
   ],
 }
