@@ -152,6 +152,7 @@ export const projects: Project[] = [
       "A hosted MCP server lets coding agents browse and install components.",
       "Turborepo and pnpm monorepo with Storybook visual-regression tests and semver releases.",
     ],
+    active: true,
     type: "library",
     status: "live",
     year: 2026,
