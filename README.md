@@ -11,7 +11,7 @@ Next.js (App Router), React 19, Tailwind v4, built on
 | `/work` | Every project as a thumbnail grid (filterable) |
 | `/projects/[slug]` | One page per project: screenshots, overview, highlights, how it's built |
 | `/resume` | Resume |
-| `/engineering` | Build notes grouped by the idea they share |
+| `/engineering` | Four small demos of ideas from the projects |
 
 `/projects` redirects to `/work`; `/work/:slug`, `/recruiters` and `/engineers` redirect to
 the new paths.

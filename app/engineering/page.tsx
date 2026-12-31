@@ -1,98 +1,78 @@
 import type { Metadata } from "next"
 import Link from "next/link"
+import { BondDemo } from "@/components/demos/bond-demo"
+import { CharacterDemo } from "@/components/demos/character-demo"
+import { QuoteDemo } from "@/components/demos/quote-demo"
+import { ThemeDemo } from "@/components/demos/theme-demo"
 import { PageTitle } from "@/components/page-title"
 import { PageShell } from "@/components/site-header"
-import { engineeringThemes } from "@/lib/engineering"
-import { getProject, TYPE_LABELS, type Project } from "@/lib/projects"
+import { getProject } from "@/lib/projects"
 
 export const metadata: Metadata = {
   title: "Engineering | Nikolay Valev",
-  description: "Ideas I keep coming back to, and the projects where they show up.",
+  description: "A few ideas from my projects, small enough to try on the page.",
 }
 
-const themes = engineeringThemes
-  .map((theme) => ({
-    ...theme,
-    entries: theme.projects
-      .map(getProject)
-      .filter((project): project is Project => Boolean(project?.engineerNote)),
-  }))
-  .filter((theme) => theme.entries.length > 0)
+/** One idea each: a title, a sentence, and something to try. */
+const ideas = [
+  {
+    title: "Same number, same character",
+    text: "Characters in Idle Dungeon Life are drawn from a number. Type the same one and you get the same character back.",
+    project: "idle-dungeon-life",
+    demo: <CharacterDemo />,
+  },
+  {
+    title: "Is that really in the book?",
+    text: "AI can misquote. Agora looks up every quote its tutor uses, and fixes it or drops it.",
+    project: "agora",
+    demo: <QuoteDemo />,
+  },
+  {
+    title: "A theme is just variables",
+    text: "The card and its button stay the same. Each theme only changes the CSS variables they read.",
+    project: "design-system",
+    demo: <ThemeDemo />,
+    flush: true,
+  },
+  {
+    title: "Bond prices bend",
+    text: "A $1,000 bond paying 4% for 20 years. The dashed line is the usual shortcut for its price. Move the yield and it drifts.",
+    project: "bondviz",
+    demo: <BondDemo />,
+  },
+]
 
 export default function EngineeringPage() {
   return (
     <PageShell current="/engineering">
-      <header className="flex flex-col gap-6 border-b-2 border-border pb-8 md:flex-row md:items-end md:justify-between md:gap-12 md:pb-10">
-        <div className="flex max-w-2xl flex-col gap-4">
-          <PageTitle>Engineering</PageTitle>
-          <p className="text-lg leading-relaxed">
-            Ideas I keep coming back to, and the projects where they show up.
-          </p>
-        </div>
-        <nav aria-label="Themes" className="md:min-w-64">
-          <ol className="flex flex-col">
-            {themes.map((theme, i) => (
-              <li key={theme.id}>
-                <a
-                  href={`#${theme.id}`}
-                  className="grid min-h-11 grid-cols-[2rem_1fr] items-center font-medium hover:underline hover:underline-offset-4"
-                >
-                  <span className="font-label">{String(i + 1).padStart(2, "0")}</span>
-                  {theme.title}
-                </a>
-              </li>
-            ))}
-          </ol>
-        </nav>
+      <header className="flex flex-col gap-4">
+        <PageTitle>Engineering</PageTitle>
+        <p className="text-lg leading-relaxed">A few ideas from my projects that I like. Try them.</p>
       </header>
 
-      {themes.map((theme, i) => (
-        <section
-          key={theme.id}
-          id={theme.id}
-          aria-labelledby={`${theme.id}-title`}
-          className="scroll-mt-6 border-b-2 border-border py-10 last-of-type:border-b-0 last-of-type:pb-0 md:grid md:grid-cols-[18rem_1fr] md:gap-12 md:py-14"
-        >
-          <div className="md:sticky md:top-6 md:self-start">
-            <p className="font-label">{String(i + 1).padStart(2, "0")}</p>
-            <h2 id={`${theme.id}-title`} className="font-display mt-2 text-2xl uppercase leading-tight md:text-[1.75rem]">
-              {theme.title}
-            </h2>
-            <p className="mt-3 leading-relaxed text-muted-foreground">{theme.summary}</p>
-          </div>
-
-          <div className="mt-6 flex flex-col gap-5 md:mt-0">
-            {theme.entries.map((project) => (
-              <article key={project.slug} className="wb-box p-5 md:p-6">
-                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                  <h3 className="font-display text-xl leading-tight md:text-2xl">
-                    <Link href={`/projects/${project.slug}`} className="hover:underline hover:underline-offset-4">
-                      {project.name}
-                    </Link>
-                  </h3>
-                  <span className="font-label text-muted-foreground">{TYPE_LABELS[project.type]}</span>
-                </div>
-                <p className="mt-3 text-base leading-relaxed md:text-[1.0625rem]">{project.engineerNote}</p>
-                <div className="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t-2 border-border pt-4">
-                  <p className="font-label text-muted-foreground">{project.tags.join(" · ")}</p>
-                  <div className="flex gap-4 text-sm font-medium">
-                    {project.liveUrl && (
-                      <a href={project.liveUrl} target="_blank" rel="noreferrer" className="wb-link">
-                        Live ↗
-                      </a>
-                    )}
-                    {project.sourceUrl && (
-                      <a href={project.sourceUrl} target="_blank" rel="noreferrer" className="wb-link">
-                        Source ↗
-                      </a>
-                    )}
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-      ))}
+      <div className="mt-10 grid gap-x-10 gap-y-14 md:mt-12 lg:grid-cols-2 lg:gap-y-16">
+        {ideas.map(({ title, text, project: slug, demo, flush }) => {
+          const project = getProject(slug)
+          return (
+            <section key={slug} aria-labelledby={slug} className="row-span-3 grid grid-rows-subgrid gap-y-5">
+              <div className="flex max-w-prose flex-col gap-2">
+                <h2 id={slug} className="text-balance text-xl font-semibold leading-snug">
+                  {title}
+                </h2>
+                <p className="text-pretty leading-relaxed text-muted-foreground">{text}</p>
+              </div>
+              <div className={`wb-box min-w-0 ${flush ? "" : "p-5 sm:p-6"}`}>{demo}</div>
+              {project && (
+                <p>
+                  <Link href={`/projects/${slug}`} className="wb-link inline-flex min-h-11 items-center font-medium">
+                    {project.name}
+                  </Link>
+                </p>
+              )}
+            </section>
+          )
+        })}
+      </div>
     </PageShell>
   )
 }
