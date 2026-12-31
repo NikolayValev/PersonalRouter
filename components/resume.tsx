@@ -1,6 +1,5 @@
 import Link from "next/link"
-import { Download } from "lucide-react"
-import { PrintButton } from "@/components/print-button"
+import { PageTitle } from "@/components/page-title"
 import { resume } from "@/lib/resume"
 
 function Chip({ children }: { children: React.ReactNode }) {
@@ -14,9 +13,7 @@ export function Resume() {
     <section className="space-y-10">
       <header className="flex flex-wrap items-end justify-between gap-6 border-b-2 border-border pb-6">
         <div>
-          <h1 className="font-display text-[clamp(2.75rem,8vw,5.5rem)] uppercase leading-[0.95] tracking-[-0.03em]">
-            {resume.name}
-          </h1>
+          <PageTitle>Resume</PageTitle>
           <p className="font-label mt-3">
             {resume.title} · {resume.location}
           </p>
@@ -32,14 +29,6 @@ export function Resume() {
               {link.label}
             </Link>
           ))}
-          {resume.pdfUrl ? (
-            <Link href={resume.pdfUrl} target="_blank" rel="noreferrer" className="wb-btn wb-btn-accent print:hidden">
-              <Download aria-hidden className="size-4" />
-              Resume PDF
-            </Link>
-          ) : (
-            <PrintButton />
-          )}
         </div>
       </header>
 

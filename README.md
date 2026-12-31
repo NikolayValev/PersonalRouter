@@ -7,13 +7,14 @@ Next.js (App Router), React 19, Tailwind v4, built on
 
 | Route | What's there |
 |---|---|
-| `/` | Intro, featured projects, and every other project (filterable) |
+| `/` | Intro, featured projects, and a compact list of the rest |
+| `/work` | Every project as a thumbnail grid (filterable) |
 | `/projects/[slug]` | One page per project: screenshots, overview, highlights, how it's built |
 | `/resume` | Resume |
-| `/engineering` | How each project is built |
+| `/engineering` | Build notes grouped by the idea they share |
 
-`/projects` and `/work` redirect to the project list on `/`; `/recruiters` and `/engineers`
-redirect to the new paths.
+`/projects` redirects to `/work`; `/work/:slug`, `/recruiters` and `/engineers` redirect to
+the new paths.
 
 The look ("Workbench") is in `app/globals.css`: paper, ink, 2px rules, hard shadows and one
 yellow highlight. Dark mode follows the device setting; there is no toggle.

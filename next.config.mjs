@@ -23,9 +23,7 @@ const nextConfig = {
   // Old paths, kept working for links already shared.
   async redirects() {
     return [
-      // The project index now lives on the home page.
-      { source: "/projects", destination: "/#work", permanent: false },
-      { source: "/work", destination: "/#work", permanent: false },
+      { source: "/projects", destination: "/work", permanent: false },
       { source: "/work/:slug", destination: "/projects/:slug", permanent: true },
       { source: "/recruiters", destination: "/resume", permanent: true },
       { source: "/engineers", destination: "/engineering", permanent: true },

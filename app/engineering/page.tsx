@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import Link from "next/link"
+import { PageTitle } from "@/components/page-title"
 import { PageShell } from "@/components/site-header"
 import { engineeringThemes } from "@/lib/engineering"
 import { getProject, TYPE_LABELS, type Project } from "@/lib/projects"
@@ -23,9 +24,7 @@ export default function EngineeringPage() {
     <PageShell current="/engineering">
       <header className="flex flex-col gap-6 border-b-2 border-border pb-8 md:flex-row md:items-end md:justify-between md:gap-12 md:pb-10">
         <div className="flex max-w-2xl flex-col gap-4">
-          <h1 className="font-display text-[clamp(2.75rem,8vw,5.5rem)] uppercase leading-[0.95] tracking-[-0.03em]">
-            Engineering
-          </h1>
+          <PageTitle>Engineering</PageTitle>
           <p className="text-lg leading-relaxed">
             Ideas I keep coming back to, and the projects where they show up.
           </p>

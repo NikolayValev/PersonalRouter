@@ -2,7 +2,7 @@ import Link from "next/link"
 import { SiteFooter } from "@/components/site-footer"
 
 const nav = [
-  { href: "/#work", label: "Work", match: "/" },
+  { href: "/work", label: "Work", match: "/work" },
   { href: "/engineering", label: "Engineering", match: "/engineering" },
   { href: "/resume", label: "Resume", match: "/resume" },
 ]

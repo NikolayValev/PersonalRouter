@@ -20,12 +20,13 @@ and Engineering pages give the engineer depth.
 
 | Route | Purpose |
 | --- | --- |
-| `/` | Name, one-line intro, Resume and email. Then **Featured** (Agora and Design System) and **Everything else**, a filterable list (All / Games / Apps / Tools). |
+| `/` | A one-paragraph intro, then **Featured** (Agora and Design System) and **More projects**, a compact list with live links. The name lives only in the header; resume and email are in the nav and footer. |
+| `/work` | Every project as a thumbnail card, filterable (All / Games / Apps / Tools). |
 | `/projects/[slug]` | Live link first, then screenshots (with a lightbox), the facts panel (status, type, year, stack, source), overview, highlights, and how it's built. Previous/next at the bottom. |
 | `/engineering` | Build notes grouped by the idea they share, such as determinism or guardrails around models. Themes are in `lib/engineering.ts`; the notes are each project's `engineerNote`. This page is meant to grow into things Nikolay finds interesting beyond his own projects. |
-| `/resume` | The resume from `lib/resume.ts`, plus every project. "Save as PDF" prints the page until a real PDF is added (`pdfUrl`). |
+| `/resume` | The resume from `lib/resume.ts`, plus every project. No download button; the page prints cleanly. |
 
-Redirects: `/projects` and `/work` go to `/#work`, `/work/:slug` goes to
+Redirects: `/projects` goes to `/work`, `/work/:slug` goes to
 `/projects/:slug`, and the old `/recruiters` and `/engineers` routes are
 redirected too (see `next.config.mjs`).
 
@@ -53,5 +54,3 @@ redirected too (see `next.config.mjs`).
 ## Open items
 
 - Cultivator has no public source link yet.
-- The resume PDF isn't in the repo; `pdfUrl` is `null`, so the resume page
-  offers Save as PDF instead.

@@ -34,8 +34,6 @@ export interface Resume {
   experience: ResumeExperience[]
   education: ResumeEducation[]
   links: ResumeLink[]
-  /** Path to a downloadable PDF in /public, or null until one exists. */
-  pdfUrl: string | null
 }
 
 export const resume: Resume = {
@@ -113,6 +111,4 @@ export const resume: Resume = {
     { label: "LinkedIn", href: "https://linkedin.com/in/nikolayvalev" },
     { label: "Email", href: "mailto:hello@nikolayvalev.com" },
   ],
-  // No PDF is committed yet. Add one to /public and set its path here to show the download button.
-  pdfUrl: null,
 }
