@@ -1,7 +1,11 @@
+@import "@nikolayvalev/design-system/styles/workbench.css";
 @import "tw-animate-css";
 
+/* Tailwind skips node_modules, so point it at the classes the package uses. */
+@source "../node_modules/@nikolayvalev/design-system/dist/index.js";
+
 /*
- * Workbench theme. Off-white paper, black ink, 2px rules, hard offset shadows
+ * Workbench. Off-white paper, black ink, 2px rules, hard offset shadows
  * and one yellow highlight. Dark mode follows the device setting
  * (prefers-color-scheme); there is no toggle.
  *
@@ -9,8 +13,12 @@
  * --font-archivo (display) and --font-jbmono (labels), set on <html>.
  *
  * Two variable namespaces are kept in sync from the same base tokens:
- *   --background/--foreground/... -> Tailwind utilities (via public.css @theme)
- *   --vde-color-* / --vde-*       -> @nikolayvalev/design-system components
+ *   --background/--foreground/... -> Tailwind utilities (via workbench.css @theme)
+ *   --vde-color-* / --vde-font-*  -> @nikolayvalev/design-system components
+ *
+ * Borders, shadows, spacing and how controls move come from the package's
+ * Workbench theme (styles/workbench.css). The colors and fonts are set here:
+ * the package switches to dark with a class, this site with the device setting.
  */
 :root {
   color-scheme: light dark;
@@ -64,10 +72,8 @@
   --vde-color-border: var(--ink);
   --vde-color-input: var(--ink);
   --vde-color-ring: var(--ink);
-  --vde-border-width: 2px;
-  --vde-boundary-radius: 0px;
-  --vde-shadow-ambient: 3px 3px 0 var(--ink);
-  --vde-shadow-hard: 5px 5px 0 var(--ink);
+  /* The same small label as .font-label. */
+  --vde-font-size-caption: 0.75rem;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -89,12 +95,8 @@ body {
 
 html {
   scroll-behavior: smooth;
-  /* Keeps the page from shifting when the lightbox locks scrolling. */
+  /* Keeps the page from shifting when the screenshot viewer locks scrolling. */
   scrollbar-gutter: stable;
-}
-
-html:has(dialog[open]) {
-  overflow: hidden;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -103,14 +105,25 @@ html:has(dialog[open]) {
   }
 }
 
+/*
+ * The screenshot viewer's arrow buttons. In Tailwind v4 the package's button
+ * padding beats the gallery's own and leaves the arrows no room (seen in 3.3.0).
+ */
+[role="dialog"] button[aria-label] {
+  padding-inline: 0;
+}
+
 ::selection {
   background-color: var(--highlight);
   color: var(--highlight-ink);
 }
 
-:focus-visible {
-  outline: 3px solid var(--ink);
-  outline-offset: 3px;
+/* In the base layer, so the package's components keep their own focus rings. */
+@layer base {
+  :focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+  }
 }
 
 /*
@@ -273,7 +286,8 @@ html:has(dialog[open]) {
     --soft-ink: #4a4740;
   }
   .wb-box,
-  .wb-btn {
+  .wb-btn,
+  [data-vde-component] {
     box-shadow: none;
   }
 }

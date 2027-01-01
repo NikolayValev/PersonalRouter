@@ -24,7 +24,6 @@ export function ProjectThumb({ project, eager }: { project: Project; eager?: boo
           <ScreenshotImage
             key={shot.src}
             shot={shot}
-            alt=""
             eager={eager}
             className="block w-full border-2 border-b-0 border-border"
           />
@@ -33,6 +32,6 @@ export function ProjectThumb({ project, eager }: { project: Project; eager?: boo
     )
   }
 
-  const shot = project.thumb ? { src: project.thumb, alt: "" } : first
-  return <ScreenshotImage shot={shot} alt="" eager={eager} className="block size-full object-cover object-top" />
+  const shot = project.thumb ? { src: project.thumb } : first
+  return <ScreenshotImage shot={shot} eager={eager} className="block size-full object-cover object-top" />
 }

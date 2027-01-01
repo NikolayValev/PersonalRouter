@@ -1,26 +1,29 @@
+"use client"
+
+import { MotionSafeImage } from "@nikolayvalev/design-system"
 import type { Screenshot } from "@/lib/projects"
 
 /**
- * A screenshot. An animated one is swapped for a still when the visitor asks
- * for reduced motion. The files are already sized and compressed, so they are
- * served as they are.
+ * A screenshot beside text that already says what it is, so it has no alt text
+ * of its own. The files are already sized and compressed, so they are served
+ * as they are.
  */
 export function ScreenshotImage({
   shot,
-  alt = shot.alt,
   className,
   eager = false,
 }: {
-  shot: Screenshot
-  /** Pass "" where the text beside it already says what this is. */
-  alt?: string
+  shot: Pick<Screenshot, "src" | "still">
   className?: string
   eager?: boolean
 }) {
   return (
-    <picture className="contents">
-      {shot.still && <source media="(prefers-reduced-motion: reduce)" srcSet={shot.still} />}
-      <img src={shot.src} alt={alt} loading={eager ? "eager" : "lazy"} decoding="async" className={className} />
-    </picture>
+    <MotionSafeImage
+      src={shot.src}
+      still={shot.still}
+      alt=""
+      loading={eager ? "eager" : "lazy"}
+      className={className}
+    />
   )
 }

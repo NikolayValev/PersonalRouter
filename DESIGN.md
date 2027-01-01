@@ -34,8 +34,10 @@ highlighter. Everything is square, every container has a 2px ink border, and
 anything raised casts a hard offset shadow with no blur. Yellow is the only
 color and it means "do this" or "this is current".
 
-All of it lives in `app/globals.css`. There is no theme provider and no toggle:
-dark mode follows the device through `prefers-color-scheme`.
+The borders, shadows, spacing and button movement come from the Workbench theme
+in `@nikolayvalev/design-system`. The colors, fonts and the site's own classes
+live in `app/globals.css`. There is no theme provider and no toggle: dark mode
+follows the device through `prefers-color-scheme`.
 
 ## Tokens
 
@@ -57,10 +59,9 @@ text. The highlight stays the same yellow in both modes and its text stays
 dark. Print forces the light palette and drops shadows.
 
 **Two namespaces, one source.** Both the Tailwind tokens (`--background`,
-`--foreground`, `--border`, ...) and the design-system tokens (`--vde-color-*`,
-`--vde-border-width`, `--vde-boundary-radius`, `--vde-shadow-*`) are defined as
-`var()` references to the seven base tokens. Change a base token and both
-follow. Never give either namespace a literal color.
+`--foreground`, `--border`, ...) and the design-system color tokens
+(`--vde-color-*`) are defined as `var()` references to the seven base tokens.
+Change a base token and both follow. Never give either namespace a literal color.
 
 ## Typography
 
@@ -75,7 +76,19 @@ follow. Never give either namespace a literal color.
 
 ## Components
 
-All shared classes sit in `@layer components` so a Tailwind utility on the same
+From the package, each behind a thin file that passes in the site's data:
+
+- **`LinkCard`** (`components/work-grid.tsx`): project cards on Work.
+- **`FilterGroup`** (`components/work-grid.tsx`): the filter on Work.
+- **`LinkList`** (`components/project-list.tsx`): the project list on the home page.
+- **`ImageGallery`** (`components/gallery.tsx`): screenshots and their viewer.
+- **`FactList`** (`components/project-facts.tsx`): status, type, year, stack, source.
+- **`MotionSafeImage`** (`components/screenshot-image.tsx`): a still for reduced motion.
+
+Where the site's spacing differs, set the package's tokens on the component
+(`[--vde-space-md:1.25rem]`), not its inner elements.
+
+The site's own shared classes sit in `@layer components` so a Tailwind utility on the same
 element still wins.
 
 - **`.wb-box`:** surface fill, 2px ink border, 5px hard shadow. Featured cards,
@@ -92,9 +105,7 @@ element still wins.
 - **`.wb-input`:** text field, 2px border on paper, 16px text. **`.wb-range`:**
   slider with a 2px track and a square yellow handle. Both are used by the
   demos on Engineering.
-- **Filter buttons** on Work are `.wb-btn`, with `.wb-btn-accent` on the selected
-  one.
-- **Screenshots** (`components/screenshot-image.tsx`) always sit in a box with a
+- **Screenshots** always sit in a box with a
   fixed shape, so nothing moves while they load. Shapes are chosen so no screen
   is cut at the sides; crops only run off the bottom. Animated ones have a still
   for reduced motion.
