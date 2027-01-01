@@ -11,7 +11,6 @@ export function FeaturedProject({ project }: { project: Project }) {
       <Link href={href} tabIndex={-1} aria-hidden className="relative block aspect-[28/15] border-b-2 border-border lg:aspect-auto lg:h-65 xl:h-75">
         <ScreenshotImage
           shot={project.screenshots[0]}
-          alt=""
           eager
           className="absolute inset-0 block size-full object-cover object-top"
         />

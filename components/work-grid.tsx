@@ -1,9 +1,10 @@
 "use client"
 
+import { FilterGroup, LinkCard } from "@nikolayvalev/design-system"
 import Link from "next/link"
 import { useSearchParams } from "next/navigation"
 import { ProjectThumb } from "@/components/project-thumb"
-import { PROJECT_FILTERS, projects, TYPE_LABELS, type Project } from "@/lib/projects"
+import { PROJECT_FILTERS, projects, TYPE_LABELS } from "@/lib/projects"
 
 /** The filter lives in the URL (?type=games), so a filtered list can be shared. */
 export function FilteredWork() {
@@ -21,55 +22,32 @@ export function Work({ active }: { active: string | null }) {
 
   return (
     <div className="flex flex-col gap-8">
-      <div role="group" aria-label="Filter projects" className="flex flex-wrap gap-2 sm:gap-3">
-        {PROJECT_FILTERS.map((filter) => (
-          <button
-            key={filter.id}
-            type="button"
-            aria-pressed={filter === current}
-            onClick={() => select(filter.id)}
-            className={`wb-btn max-sm:px-3 ${filter === current ? "wb-btn-accent" : ""}`}
-          >
-            {filter.label}
-          </button>
-        ))}
-      </div>
+      <FilterGroup
+        label="Filter projects"
+        options={PROJECT_FILTERS.map((filter) => ({ value: filter.id, label: filter.label }))}
+        value={current.id}
+        onValueChange={select}
+        size="lg"
+        className="[&_button]:px-4.5 [&_button]:text-[0.9375rem] [&_button]:font-semibold max-sm:[&_button]:px-3"
+      />
 
       <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {visible.map((project, i) => (
-          <WorkCard key={project.slug} project={project} eager={i < 3} />
+          <li key={project.slug}>
+            <LinkCard
+              className="[--vde-line-height-normal:1.375] sm:[--vde-space-md:1.25rem] [&_p]:text-balance"
+              linkAs={Link}
+              href={`/projects/${project.slug}`}
+              headingAs="h2"
+              heading={project.name}
+              description={project.summary}
+              media={<ProjectThumb project={project} eager={i < 3} />}
+              badge={project.active && <span className="wb-chip wb-chip-accent">Active</span>}
+              meta={[TYPE_LABELS[project.type], ...project.tags.slice(0, 2)].join(" · ")}
+            />
+          </li>
         ))}
       </ul>
     </div>
-  )
-}
-
-function WorkCard({ project, eager }: { project: Project; eager: boolean }) {
-  return (
-    <li className="group relative flex flex-col border-2 border-border bg-card transition-shadow duration-150 focus-within:shadow-[5px_5px_0_var(--ink)] hover:shadow-[5px_5px_0_var(--ink)] motion-reduce:transition-none">
-      <div className="relative aspect-[16/10] border-b-2 border-border">
-        <div className="absolute inset-0 overflow-hidden">
-          <ProjectThumb project={project} eager={eager} />
-        </div>
-      </div>
-      <div className="flex flex-1 flex-col gap-2 p-4 sm:p-5">
-        <div className="flex min-h-6 items-center justify-between gap-3">
-          <h2 className="text-lg font-semibold leading-tight">
-            {/* Stretched link: the whole card opens the project page. */}
-            <Link
-              href={`/projects/${project.slug}`}
-              className="underline-offset-4 after:absolute after:inset-0 group-hover:underline"
-            >
-              {project.name}
-            </Link>
-          </h2>
-          {project.active && <span className="wb-chip wb-chip-accent shrink-0">Active</span>}
-        </div>
-        <p className="text-balance leading-snug text-muted-foreground">{project.summary}</p>
-        <p className="font-label mt-auto pt-3 text-muted-foreground">
-          {[TYPE_LABELS[project.type], ...project.tags.slice(0, 2)].join(" · ")}
-        </p>
-      </div>
-    </li>
   )
 }

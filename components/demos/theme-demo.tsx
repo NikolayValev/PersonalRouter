@@ -1,8 +1,15 @@
 "use client"
 
 import { useState, type CSSProperties } from "react"
-import { getVisionThemeById, visionToCSSVariables } from "@nikolayvalev/design-system"
-import { Button, Card, CardContent, CardHeader, CardTitle } from "@/components/design-system/components"
+import {
+  Button,
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  getVisionThemeById,
+  visionToCSSVariables,
+} from "@nikolayvalev/design-system"
 
 const themes = ["swiss_international", "synthwave", "museum", "terminal", "solarpunk", "noir", "zen"].flatMap((id) => {
   const theme = getVisionThemeById(id)

@@ -4,7 +4,6 @@ import { Archivo_Black, JetBrains_Mono, Space_Grotesk } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import { PostHogProvider } from "@/components/posthog-provider"
 import { SITE_DESCRIPTION, SITE_URL } from "@/lib/site"
-import "@nikolayvalev/design-system/styles/public.css"
 import "./globals.css"
 
 const space = Space_Grotesk({ subsets: ["latin"], variable: "--font-space" })

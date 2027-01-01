@@ -16,8 +16,8 @@ Next.js (App Router), React 19, Tailwind v4, built on
 `/projects` redirects to `/work`; `/work/:slug`, `/recruiters` and `/engineers` redirect to
 the new paths.
 
-The look ("Workbench") is in `app/globals.css`: paper, ink, 2px rules, hard shadows and one
-yellow highlight. Dark mode follows the device setting; there is no toggle.
+The look is the design system's Workbench theme: paper, ink, 2px rules, hard shadows and one
+yellow highlight. The site's colors and fonts are set in `app/globals.css`. Dark mode follows the device setting; there is no toggle.
 
 Project data lives in `lib/projects.ts`, resume data in `lib/resume.ts`. Screenshots go in
 `public/projects/<slug>/` as WebP, already sized: they are served as they are.

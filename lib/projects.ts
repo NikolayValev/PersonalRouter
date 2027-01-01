@@ -149,14 +149,14 @@ export const projects: Project[] = [
   {
     slug: "design-system",
     name: "Design System",
-    summary: "A React component library with 13 themes.",
+    summary: "A React component library with 14 themes.",
     description:
-      "A React component library with 13 themes. It’s on npm, and a hosted MCP server lets coding agents install components. This site uses it.",
+      "A React component library with 14 themes. It’s on npm, and a hosted MCP server lets coding agents install components. This site uses it.",
     overview:
-      "Components take every color, font, and spacing value from CSS variables, so a theme is a set of variables, not a code change. Each of the 13 themes has a light and a dark palette. A hosted MCP server lists the components, so tools like Claude Code or Cursor can install them.",
+      "Components take every color, font, and spacing value from CSS variables, so a theme is a set of variables, not a code change. Each of the 14 themes has a light and a dark palette. A hosted MCP server lists the components, so tools like Claude Code or Cursor can install them.",
     highlights: [
       "Colors are defined in OKLCH, with aliases that match shadcn’s variable names.",
-      "13 themes, each with light and dark palettes, switchable at runtime.",
+      "14 themes, each with light and dark palettes, switchable at runtime.",
       "A hosted MCP server lets coding agents browse and install components.",
       "A Turborepo and pnpm monorepo, with Storybook visual-regression tests and versioned releases.",
     ],
@@ -169,12 +169,12 @@ export const projects: Project[] = [
     sourceUrl: "https://github.com/NikolayValev/design-system",
     screenshots: [
       { src: "/projects/design-system/visions.gif", alt: "The same reading app shown in each theme, one after another.", still: "/projects/design-system/visions-still.webp" },
-      { src: "/projects/design-system/visions-grid.webp", alt: "The same page in all 13 themes, each split into light and dark." },
+      { src: "/projects/design-system/visions-grid.webp", alt: "The same page in all 14 themes, each split into light and dark." },
     ],
     galleryRatio: "10/7",
     featured: true,
     engineerNote:
-      "No component hardcodes a color. Everything reads named CSS variables defined in OKLCH, so switching themes only swaps variables. Besides the npm package, a hosted MCP server serves the component list so a coding agent can add components to a project. This site uses the package and overrides a few variables for its own look.",
+      "No component hardcodes a color. Everything reads named CSS variables defined in OKLCH, so switching themes only swaps variables. Besides the npm package, a hosted MCP server serves the component list so a coding agent can add components to a project. This site runs on the package too, with its Workbench theme.",
   },
   {
     slug: "bondviz",

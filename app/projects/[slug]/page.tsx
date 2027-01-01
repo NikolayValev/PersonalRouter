@@ -4,9 +4,10 @@ import { notFound } from "next/navigation"
 import { Bullets } from "@/components/bullets"
 import { Gallery } from "@/components/gallery"
 import { PageTitle, SectionHeading } from "@/components/headings"
+import { ProjectFacts } from "@/components/project-facts"
 import { PageShell } from "@/components/site-header"
 import { TrackedProjectLink } from "@/components/tracked-project-link"
-import { adjacentProjects, getProject, liveLabel, projects, STATUS_LABELS, TYPE_LABELS, type Project } from "@/lib/projects"
+import { adjacentProjects, getProject, liveLabel, projects } from "@/lib/projects"
 
 interface ProjectPageProps {
   params: Promise<{ slug: string }>
@@ -76,7 +77,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           aria-label="Project facts"
           className={`wb-box self-start px-5 py-2 lg:sticky lg:top-6 lg:col-start-2 lg:row-start-1 ${single ? "lg:row-span-2" : ""}`}
         >
-          <Facts project={project} />
+          <ProjectFacts project={project} />
         </aside>
         <div className="flex flex-col gap-10 lg:col-start-1">
           {project.overview && (
@@ -111,43 +112,5 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         </Link>
       </nav>
     </PageShell>
-  )
-}
-
-function Facts({ project }: { project: Project }) {
-  const facts: { label: string; value: React.ReactNode }[] = [
-    {
-      label: "Status",
-      value: (
-        <span className="flex items-center gap-2.5">
-          {STATUS_LABELS[project.status]}
-          {project.active && <span className="wb-chip wb-chip-accent">Active</span>}
-        </span>
-      ),
-    },
-    { label: "Type", value: TYPE_LABELS[project.type] },
-    { label: "Year", value: project.year },
-    { label: "Built with", value: project.tags.join(", ") },
-    {
-      label: "Source",
-      value: project.sourceUrl ? (
-        <TrackedProjectLink href={project.sourceUrl} project={project.slug} destination="source" className="wb-link">
-          GitHub ↗
-        </TrackedProjectLink>
-      ) : (
-        "Private"
-      ),
-    },
-  ]
-
-  return (
-    <dl className="divide-y-2 divide-border">
-      {facts.map((fact) => (
-        <div key={fact.label} className="grid grid-cols-[5.75rem_minmax(0,1fr)] items-baseline gap-4 py-3">
-          <dt className="font-label text-muted-foreground">{fact.label}</dt>
-          <dd className="font-medium">{fact.value}</dd>
-        </div>
-      ))}
-    </dl>
   )
 }
