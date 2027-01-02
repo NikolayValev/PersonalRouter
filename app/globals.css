@@ -105,14 +105,6 @@ html {
   }
 }
 
-/*
- * The screenshot viewer's arrow buttons. In Tailwind v4 the package's button
- * padding beats the gallery's own and leaves the arrows no room (seen in 3.3.0).
- */
-[role="dialog"] button[aria-label] {
-  padding-inline: 0;
-}
-
 ::selection {
   background-color: var(--highlight);
   color: var(--highlight-ink);
